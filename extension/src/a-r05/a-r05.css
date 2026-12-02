@@ -1,0 +1,142 @@
+/* A-R05 입영시 유의사항 페이지만의 본문 꾸밈.
+   원본 본문은 안내 그림 한 장(img)과, 화면에서 숨긴 같은 내용의 글(.skip)로 되어 있다. 그림에는 글의
+   "입영 전 유의사항" 목록 4개가 빠져 있어서, 새 화면에서는 숨긴 글을 보이게 해 본문으로 쓰고 그림은 그 아래에 둔다.
+   요소를 옮기지 않고 CSS(order)로 보이는 순서만 바꾼다. 공통 틀이 새 화면일 때만 <html>에 data-bmgj-a-r05를
+   붙이므로(register.ts) 원래 화면에서는 적용되지 않는다. */
+html.bmgj-sub[data-bmgj-a-r05] {
+  --bmgj-a-r05-check: #266D54;
+  --bmgj-a-r05-item-bg: #FBFCFA;
+  --bmgj-a-r05-item-line: #E3EAE5;
+  --bmgj-a-r05-warn-bg: #FFF6E6;
+  --bmgj-a-r05-warn-line: #EBC27F;
+}
+
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 숨긴 글(.skip)을 보이게 한다. 원본 숨김 규칙이 어떤 방식이든 풀리도록 위치·크기·잘라내기를 모두 되돌린다. */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip {
+  order: 0;
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  text-indent: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  white-space: normal !important;
+  color: var(--bmgj-text);
+}
+/* 글 맨 위의 페이지 제목은 카드 배너와 같아서 보이지 않게 둔다. */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > h2 { display: none !important; }
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > h3:first-of-type { margin-top: 0 !important; }
+
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  counter-reset: bmgj-a-r05-item;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol > li {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 !important;
+  background: var(--bmgj-a-r05-item-bg) !important;
+  border: 1px solid var(--bmgj-a-r05-item-line);
+  border-radius: 12px;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--bmgj-text);
+  counter-increment: bmgj-a-r05-item;
+}
+
+/* 준비물: 챙길 것을 하나씩 확인하기 쉽게 빈 확인 칸 모양의 2열 목록(모양만, 누르는 기능·저장 없음) */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:first-of-type > li {
+  padding: 12px 16px 12px 46px !important;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:first-of-type > li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid var(--bmgj-a-r05-check);
+  border-radius: 5px;
+  background: #FFFFFF;
+}
+
+/* 입영 전 유의사항: 번호 목록 */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:last-of-type {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:last-of-type > li {
+  padding: 12px 16px 12px 50px !important;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > ol:last-of-type > li::before {
+  content: counter(bmgj-a-r05-item);
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bmgj-a-r05-check);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* 준비물 아래 복장·두발 안내: 초록 안내 상자 */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > p {
+  box-sizing: border-box;
+  margin: 12px 0 0 !important;
+  padding: 14px 18px !important;
+  border-radius: 12px;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  text-align: left !important;
+}
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > p:first-of-type {
+  background: var(--bmgj-highlight-bg);
+  border: 1px solid var(--bmgj-highlight-border);
+  color: var(--bmgj-brand);
+  font-weight: 600;
+}
+/* 맨 아래 사제품 금지 안내: 주황 주의 상자 */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > .skip > p:last-of-type {
+  margin-top: 16px !important;
+  background: var(--bmgj-a-r05-warn-bg);
+  border: 1px solid var(--bmgj-a-r05-warn-line);
+  border-left-width: 5px;
+  color: var(--bmgj-text);
+}
+
+/* 안내 그림: 글 아래에 원래 크기(700px)로 가운데에 둔다 */
+html.bmgj-sub[data-bmgj-a-r05] #contents > .layout_h3 > img {
+  order: 1;
+  align-self: center;
+  width: 100% !important;
+  max-width: 700px;
+  margin-top: 36px;
+  border-radius: 16px;
+}

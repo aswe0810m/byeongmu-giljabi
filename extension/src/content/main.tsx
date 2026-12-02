@@ -17,6 +17,7 @@ import { MyInfoWidget } from '../ui/MyInfoButton';
 import { startPortalLoginWatch } from '../my-info/portalLogin';
 import { startSubpage } from '../subpage/start';
 import { registerAM01M05 } from '../a-m01-m05/register';
+import { registerAR05 } from '../a-r05/register';
 import styles from '../ui/styles.css?inline';
 import { ROOT_ID, ensureRoot, findOriginalDom, removeRoot, restoreOriginal } from './mount';
 
@@ -137,6 +138,7 @@ async function start(): Promise<void> {
   if (!isMainPage()) {
     // 병무청 하위 페이지 공통 틀(A-M01~A-M10): 등록된 페이지가 아니면 기존처럼 내 정보 버튼만.
     registerAM01M05();
+    registerAR05();
     if (await startSubpage()) return;
     startWidgetOnly();
     return;
