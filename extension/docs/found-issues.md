@@ -33,6 +33,18 @@
 
 ## 고칠 만한 것
 
+### 하위 페이지 안내 상자(.board_box)가 패널 너비보다 좁음
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 원본 CSS가 `.board_box`에 `max-width: 708px`를 준다. 공통 틀은 `width: auto`만 풀어서, 패널이 넓은 데스크톱에서 안내 상자만 708px로 좁게 남는다(예: FAQ, 고객센터안내의 맨 위 안내 상자). A-R01~A-R04는 그 페이지 CSS에서만 풀었다.
+- 위치: `extension/src/subpage/content.css`의 `/* ── 원본 회색 상자(.board_box 등) … */` 규칙
+- 고칠 방향: 같은 규칙에 `max-width: none !important`를 더한다. 그 뒤 `a-r01-r04.css`의 `max-width` 규칙은 지울 수 있다.
+
+### 하위 페이지 본문의 강조 글자(em.em_blue)가 파란색으로 남음
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 원본 강조 글자 `em.em_blue`(예: 고객센터안내의 1588-9090)는 파란색(#0861BC)이라 초록 새 화면에서 혼자 튄다. A-R01~A-R04는 그 페이지 CSS에서만 초록 굵은 글자로 바꿨다.
+- 위치: `extension/src/subpage/content.css`
+- 고칠 방향: 공통 본문 규칙에 `em.em_blue`(그리고 `.cr_blue` 등 원본 파란 강조 클래스)를 브랜드 색으로 바꾸는 규칙을 둔다. 그 뒤 `a-r01-r04.css`의 같은 규칙은 지울 수 있다.
+
 ### 병무민원 세부 화면 공통 틀의 select 최소 너비 때문에 조회 조건 칸이 꺾임
 - 발견: 2026-12-02, aswe0810m, P-A-R01~R03 작업(`feature/p-a-r01-r03-pages`)
 - 문제: 공통 틀이 프레임 안 select에 최소 너비 200px를 준다. 한 칸에 select 두 개나 select + 버튼이 있는 조회 표(예: 검사 희망일정 조회의 검사년월·검사반)에서는 한 줄에 들어가지 않고 아래로 꺾인다. 검사 희망일정 조회는 그 화면 CSS(`p-a-r01-r03/hopeSchedule.css`)로만 막았다.
