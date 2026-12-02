@@ -1,0 +1,22 @@
+/* P-A-R01 검사 희망일정 조회: 조회 조건 표(검사구분·검사년월·검사반)만의 꾸밈.
+   공통 틀이 입력칸 select에 최소 너비 200px를 주어, 한 칸에 select 두 개(년·월)나 select + 조회 버튼이 들어간
+   이 표에서는 한 줄에 들어가지 않고 아래로 꺾였다. 이 화면에서만 년·월·검사반 select를 좁혀 한 줄에 둔다.
+   register.ts가 이 카드에만 frameCss로 넘기므로 다른 화면에는 들어가지 않는다. */
+html.bmgj-page-frame :is(#geomsand, #geomsaw) {
+  width: auto !important;
+  min-width: 96px !important;
+}
+/* `월` 글자(#textWol)가 select보다 위로 떠 보여 가운데로 맞춘다. */
+html.bmgj-page-frame #textWol { vertical-align: middle !important; }
+html.bmgj-page-frame select[name="geomsaban_cd"] {
+  width: auto !important;
+  min-width: 140px !important;
+}
+html.bmgj-page-frame td:has(> :is(#geomsand, #geomsaw)),
+html.bmgj-page-frame td:has(> select[name="geomsaban_cd"]) {
+  white-space: nowrap;
+}
+html.bmgj-page-frame td:has(> select[name="geomsaban_cd"]) > .button {
+  margin-left: 8px;
+  vertical-align: middle;
+}
