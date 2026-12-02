@@ -3,6 +3,7 @@
 // 페이지 표식만 넘긴다(docs/a-r01-r04.md).
 import { registerSubpageFamilies, registerSubpages } from '../subpage/pages';
 import css from './a-r01-r04.css?inline';
+import { startScheduleSummary } from './schedule';
 
 /** 새 화면일 때 <html>에 붙는 표식. 값으로 페이지를 고른다(schedule·hospital·faq·customer). */
 export const A_R01_R04_ATTRIBUTE = 'data-bmgj-a-r01-r04';
@@ -27,6 +28,11 @@ export function registerAR01R04(): void {
     // B 그룹 더보기의 고객센터안내(B-R04)도 같은 페이지다. 두 카드의 이름·설명·아이콘이 같아 A-R04로 등록한다.
     { mc: 'usr0000281', cardId: 'A-R04', docCss: css, rootAttrs: { [A_R01_R04_ATTRIBUTE]: 'customer' } },
   ]);
+  // A-R01: 그림 대체 글로 일정표를 만들어 둔다(처음에는 숨김, 새 화면일 때만 CSS가 보이게 함. schedule.ts)
+  const params = new URLSearchParams(location.search);
+  if (location.hostname === 'www.mma.go.kr' && location.pathname === '/contents.do' && params.getAll('mc').join() === 'usr0000042') {
+    try { startScheduleSummary(); } catch (error) { console.error('[bmgj] a-r01-r04 schedule summary failed', error); }
+  }
   // FAQ는 게시판이라 주소(mc) 하나가 아니라 탭 6개로 이어진 묶음으로 등록한다.
   registerSubpageFamilies([
     { id: 'a-r03-faq', cardId: 'A-R03', docCss: css, rootAttrs: { [A_R01_R04_ATTRIBUTE]: 'faq' }, match: isFaqBoard },
