@@ -1,0 +1,337 @@
+/* A-R01~A-R04 페이지만의 본문 꾸밈(docs/a-r01-r04.md).
+   제목·목록·표·상자·탭·버튼·만족도 조사 모양은 공통 content.css가 맡고, 여기에는 이 페이지들에만 필요한 배치만 둔다.
+   요소를 옮기거나 새로 만들지 않고 CSS로 보이는 배치·순서만 바꾼다. 공통 틀이 새 화면일 때만 <html>에
+   data-bmgj-a-r01-r04를 붙이므로(register.ts) 원래 화면에서는 적용되지 않는다.
+   원본 본문의 순서(n번째 요소)로 고르는 규칙이 있어, 원본 구조가 바뀌면 이 파일을 다시 맞춰야 한다. */
+html.bmgj-sub[data-bmgj-a-r01-r04] {
+  --bmgj-a-r01-r04-card-gap: 16px;
+}
+
+/* ───────────── A-R01 병역이행일정안내 ─────────────
+   원본: 안내 문장(h3) · 주의 문구 · 전체 일정 그림 1장 · 단계 그림 4장(ul.usr_42) · 관련 페이지 바로가기 5개.
+   그림을 가운데로 모으고, 단계 그림 4장은 한 줄 카드로, 바로가기 5개는 같은 크기 버튼 줄로 보여 준다. */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3 {
+  float: none !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+/* 안내 문장은 페이지 소제목이 아니라 설명이라 막대 없이 큰 글자로 */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:first-child > h3 {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:first-child > h3::before { display: none; }
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents .indent_h3 {
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  color: var(--bmgj-text-sub) !important;
+}
+/* 그림과 버튼을 감싼 .table_scroll은 표가 아니라서 공통 표 상자(테두리)를 걷는다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents .table_scroll {
+  overflow: visible !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  text-align: center;
+}
+/* 전체 일정 그림(700px): 원래 크기로 가운데 */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:first-child > .table_scroll:first-of-type > img {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+/* 단계 그림 4장: 한 줄로. 그림마다 이미 제목 띠와 테두리가 있어 카드 테두리는 따로 두지 않는다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents ul.usr_42 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--bmgj-a-r01-r04-card-gap);
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 820px;
+  margin: 28px auto 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents ul.usr_42 > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  background: none !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents ul.usr_42 > li > img { width: 100%; max-width: 170px; }
+/* 관련 페이지 바로가기 5개: 원본의 float·위 여백(style 속성)을 풀고 같은 크기 버튼 줄로 */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) {
+  margin-top: 32px !important;
+  padding-top: 24px !important;
+  border-top: 1px solid var(--bmgj-border);
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) ul.list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 0 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) ul.list > li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) ul.list > li::before { display: none; }
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) span.button { display: flex; margin: 0; }
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) span.button a {
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* ───────────── A-R02 병무청 지정병원 ─────────────
+   원본 순서: 지정병원 찾기(병무민원 iframe) · 제도 설명 3줄(div.mb10px) · 빈 div · "관련 상담 전화번호" · 지방청 전화번호 표.
+   무엇을 찾는 화면인지 먼저 보이게 제도 설명을 위로 올려 한 상자로 묶고, 그 아래 찾기 화면, 전화번호 순서로 둔다.
+   iframe 안(병무민원 화면)은 다른 출처라 손대지 않는다. */
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents {
+  display: flex;
+  flex-direction: column;
+  /* 원본 본문의 iframe 뒤에 &nbsp; 글자가 있어 flex 안에서 맨 위 빈 줄이 된다. 글자 크기를 0으로 두고 자식에서 되돌린다. */
+  font-size: 0;
+  line-height: 0;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > * { font-size: 15px; line-height: 1.7; }
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > div.mb10px {
+  order: 0;
+  margin: 0 !important;
+  padding: 6px 20px !important;
+  background: var(--bmgj-highlight-bg);
+  border: 1px solid var(--bmgj-highlight-border);
+  border-top-width: 0;
+  border-bottom-width: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > div.mb10px:nth-child(2) {
+  padding-top: 16px !important;
+  border-top-width: 1px;
+  border-radius: 16px 16px 0 0;
+  font-weight: 600;
+  color: var(--bmgj-brand);
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > div.mb10px:nth-child(4) {
+  padding-bottom: 16px !important;
+  border-bottom-width: 1px;
+  border-radius: 0 0 16px 16px;
+  font-size: 14px;
+  color: var(--bmgj-text-sub);
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > iframe {
+  order: 1;
+  box-sizing: border-box;
+  margin: 24px 0 0;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 16px;
+  background: var(--bmgj-surface);
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > div:empty { display: none; }
+/* "관련 상담 전화번호" 앞의 <br> 두 개(원본의 빈 줄)는 위 여백으로 대신한다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > p.mb10px > br { display: none; }
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > p.mb10px {
+  order: 2;
+  margin: 32px 0 0 !important;
+  font-size: 17px !important;
+  font-weight: 700;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > .table_scroll { order: 3; }
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > .table_scroll td { font-variant-numeric: tabular-nums; }
+
+/* ───────────── A-R03 FAQ(게시판 6개 탭 묶음) ─────────────
+   원본: 안내 상자 · [전체 n건 / 건씩 보기·기간·검색 양식] · 분류 링크(.side_menu_box) · 목록 표 · 쪽 번호.
+   분류 링크를 고르기 쉬운 둥근 칩으로, 검색 양식은 한 줄 입력칸으로 다듬는다. 입력값·검색 동작은 원본 그대로. */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box {
+  float: none !important;
+  width: auto !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box > ul > li {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 38px;
+  white-space: nowrap;
+  padding: 6px 16px !important;
+  border: 1px solid var(--bmgj-border) !important;
+  border-radius: 999px;
+  background: var(--bmgj-surface) !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--bmgj-text-sub) !important;
+  text-decoration: none;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box a:hover { border-color: var(--bmgj-brand) !important; }
+/* 원본 .board_box의 max-width(708px)를 풀어 패널 너비에 맞춘다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents > [class*="board_box"] { max-width: none !important; }
+/* 원본이 지금 분류에 붙이는 표시(.sel_text) */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .side_menu_box a.sel_text {
+  background: var(--bmgj-brand) !important;
+  border-color: var(--bmgj-brand) !important;
+  color: #FFFFFF !important;
+}
+/* 전체 건수와 검색 양식: 한 줄에 양쪽으로 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  height: auto !important;
+  margin: 20px 0 16px !important;
+  padding: 0 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text > :is(.left, .right) {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text > .left { font-size: 14px; color: var(--bmgj-text-sub); }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text :is(select, input[type="text"]) {
+  box-sizing: border-box;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--bmgj-border) !important;
+  border-radius: 8px;
+  background: var(--bmgj-surface) !important;
+  font: inherit;
+  font-size: 14px !important;
+  color: var(--bmgj-text);
+}
+/* 원본 날짜 칸(.input65)은 65px라 날짜(2026-12-02)가 잘린다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text input.datepicker { width: 112px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text input[type="text"]:not(.datepicker) { width: 180px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text :is(select, input[type="text"]):focus-visible {
+  outline: 2px solid var(--bmgj-focus);
+  outline-offset: 1px;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text img.ui-datepicker-trigger { vertical-align: middle; cursor: pointer; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text :is(input[type="submit"], input[type="button"], button) {
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--bmgj-brand) !important;
+  border-radius: 8px;
+  background: var(--bmgj-brand) !important;
+  font: inherit;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #FFFFFF !important;
+  cursor: pointer;
+}
+
+/* ───────────── A-R04 고객센터안내 ─────────────
+   원본: 안내 상자 · 챗봇상담(상담코너 바로가기 버튼, 접속방법, QR) · 인터넷·전화·문자·서면 상담.
+   상담 방법 다섯 가지를 카드로 나눠 한눈에 비교하게 한다. 챗봇은 넓은 한 줄, 나머지는 2열. 가장 많이 쓰는 전화상담은 강조. */
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bmgj-a-r01-r04-card-gap);
+  align-items: stretch;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > [class*="board_box"] {
+  grid-column: 1 / -1;
+  max-width: none !important; /* 원본 .board_box의 708px 제한을 풀어 카드 줄과 너비를 맞춘다 */
+  margin: 0 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 20px 22px !important;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 16px;
+  background: var(--bmgj-surface);
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 h3 { margin: 0 0 10px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 h4 { margin: 12px 0 4px !important; font-size: 15px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 h4::before { display: none; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 h4 { padding-left: 0 !important; color: var(--bmgj-text-sub) !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 p { margin: 0 0 6px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 p:not(.list):not(.text_right) { font-size: 14px !important; color: var(--bmgj-text-sub); }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 .layout_h4 { margin: 0 !important; }
+/* 챗봇상담: 넓은 한 줄. 왼쪽 제목·설명·접속방법, 오른쪽 상담코너 바로가기 버튼·QR·QR 설명.
+   원본에서 설명("챗봇 서비스로 연중 24시간…")과 QR 설명("<챗봇상담 바로가기>")은 태그 없는 글자라 직접 고를 수 없다.
+   이런 글자는 grid의 빈칸(.)에 순서대로 들어가므로, 설명은 제목 아래, QR 설명은 QR 아래 빈칸에 오게 빈칸 자리를 잡아 둔다. */
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title link"
+    ".     qr"
+    "body  qr"
+    "body  .";
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 32px;
+  align-items: start;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) > h3 { grid-area: title; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) > .text_right { grid-area: link; margin: 0 !important; text-align: right !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) > .layout_h4 { grid-area: body; }
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) > img {
+  grid-area: qr;
+  justify-self: start;
+  width: 120px;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(2) > br { display: none; }
+/* 전화상담(1588-9090) 강조 */
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3:nth-child(4) {
+  background: var(--bmgj-highlight-bg);
+  border-color: var(--bmgj-highlight-border);
+}
+/* 원본 강조 글자(em.em_blue: 1588-9090, #1110-9090 등)는 파란색이라 초록 화면에 맞춰 바꾼다 */
+html.bmgj-sub[data-bmgj-a-r01-r04] #contents em.em_blue {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--bmgj-brand) !important;
+}
+/* 상담 방법 안의 p.list는 목록이 아니라 설명 한 문단이다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="customer"] #contents > .layout_h3 p.list { padding: 0 !important; background: none !important; }
