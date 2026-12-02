@@ -74,13 +74,17 @@ html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2
   padding-top: 24px !important;
   border-top: 1px solid var(--bmgj-border);
 }
+/* 넓은 창에서는 한 줄, 좁은 창에서는 줄마다 가운데로 모아 마지막 버튼 하나만 외따로 남지 않게 한다 */
 html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) ul.list {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin: 0 !important;
 }
 html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:nth-child(2) ul.list > li {
+  flex: 0 1 200px;
+  min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -150,6 +154,8 @@ html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > p.mb10px {
 }
 html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > .table_scroll { order: 3; }
 html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > .table_scroll td { font-variant-numeric: tabular-nums; }
+/* 전화번호는 원본이 span에 파란색을 직접 칠해 두어 초록 화면에 맞춰 바꾼다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="hospital"] #contents > .table_scroll td span { color: var(--bmgj-brand) !important; }
 
 /* ───────────── A-R03 FAQ(게시판 6개 탭 묶음) ─────────────
    원본: 안내 상자 · [전체 n건 / 건씩 보기·기간·검색 양식] · 분류 링크(.side_menu_box) · 목록 표 · 쪽 번호.
