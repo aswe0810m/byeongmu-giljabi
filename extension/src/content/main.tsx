@@ -20,6 +20,7 @@ import { startSubpage } from '../subpage/start';
 import { registerAM01M05 } from '../a-m01-m05/register';
 import { registerAR05 } from '../a-r05/register';
 import { registerAR01R04 } from '../a-r01-r04/register';
+import { startHospitalFrame } from '../a-r01-r04/hospitalFrame';
 import styles from '../ui/styles.css?inline';
 import { ROOT_ID, ensureRoot, findOriginalDom, removeRoot, restoreOriginal } from './mount';
 
@@ -132,6 +133,7 @@ async function start(): Promise<void> {
   if (location.hostname === 'mwpt.mma.go.kr') {
     // 내 정보(0.4.8): 통합지원서 화면은 포털 프레임 안에 열리므로 모든 프레임에서 인적사항 반영을 켠다.
     startProfileSync();
+    startHospitalFrame(); // 병무청 지정병원 페이지(A-R02) 안의 지정병원 조회 iframe만 다듬음(a-r01-r04)
     if (window.top !== window) return;
     await startPortal();
     return;
