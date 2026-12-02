@@ -31,6 +31,12 @@
 - 위치: `extension/src/content/main.tsx`의 `findOriginalDom()` 호출, `extension/src/content/mount.ts`의 `findOriginalDom()`
 - 고칠 방향: (아직 정하지 않음) 안내 페이지가 뜨는 경우에 화면을 어떻게 보여 줄지 먼저 정해야 한다.
 
+### 하위 페이지 게시판의 쪽 번호 중 지금 쪽이 아닌 번호가 작게 위로 치우침
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 공통 틀은 쪽 번호(`.page a span`)를 둥근 상자로 바꾸지만, 원본 `span.off`(지금 쪽이 아닌 번호)에 남은 여백·정렬 때문에 그 번호만 글자가 작게 위로 치우친다(예: FAQ 목록의 `2`). A-R03 FAQ는 그 페이지 CSS에서만 맞췄다.
+- 위치: `extension/src/subpage/content.css`의 `html.bmgj-sub #contents .page a span` 규칙
+- 고칠 방향: 같은 규칙에 `box-sizing: border-box; padding: 0; line-height: 1; font-size: 14px` 등을 더해 `.on`과 `.off`를 같은 크기 상자로 맞춘다. 그 뒤 `a-r01-r04.css`의 쪽 번호 규칙은 지울 수 있다.
+
 ## 고칠 만한 것
 
 ### 하위 페이지 안내 상자(.board_box)가 패널 너비보다 좁음
