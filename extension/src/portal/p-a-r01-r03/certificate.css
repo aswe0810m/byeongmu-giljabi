@@ -1,0 +1,4 @@
+/* P-A-R03 검사 출석확인서: `예`(조회) 뒤 화면에 나오는 확인서 미리보기 표(#printArea .table_print)만의 꾸밈.
+   표 너비가 좁은데 공통 틀이 칸 여백(14px 18px)을 넓혀, `성명`·`주소` 같은 짧은 머리 칸이 한 글자씩 꺾였다.
+   머리 칸은 줄바꿈하지 않게 둔다. 실제 출력은 `출력` 버튼이 여는 별도 팝업 창이라 이 CSS가 들어가지 않는다. */
+html.bmgj-page-frame #printArea .table_print th { white-space: nowrap; }
