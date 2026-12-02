@@ -29,6 +29,12 @@ html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents .indent_h3 {
   font-size: 14px !important;
   color: var(--bmgj-text-sub) !important;
 }
+/* 그림 대체 글로 만든 일정표(schedule.ts). 처음에는 숨겨 두고(style 속성) 새 화면에서만 보인다.
+   일정표가 만들어졌으면 같은 내용의 원본 그림 두 묶음(.table_scroll)은 숨긴다. 못 만들었으면 아래 그림 규칙이 쓰인다. */
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #bmgj-a-r01-r04-schedule { display: block !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents > .layout_h3:first-child:has(> #bmgj-a-r01-r04-schedule) > .table_scroll {
+  display: none !important;
+}
 /* 그림과 버튼을 감싼 .table_scroll은 표가 아니라서 공통 표 상자(테두리)를 걷는다 */
 html.bmgj-sub[data-bmgj-a-r01-r04="schedule"] #contents .table_scroll {
   overflow: visible !important;
@@ -267,6 +273,69 @@ html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .notice_text :is(input[type="
   color: #FFFFFF !important;
   cursor: pointer;
 }
+
+/* 쪽 번호: 원본 span.off에 남은 여백·정렬 때문에 다른 쪽 번호가 작게 위로 치우친다. 지금 쪽(.on)과 같은 크기 상자로 맞춘다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .page { display: flex !important; justify-content: center; gap: 6px; margin: 20px auto 0 !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .page a { display: inline-flex; text-decoration: none; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .page a span {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 10px;
+  background: var(--bmgj-surface) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  line-height: 1 !important;
+  color: var(--bmgj-text-sub) !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .page a span.on {
+  border-color: var(--bmgj-brand);
+  background: var(--bmgj-brand) !important;
+  color: #FFFFFF !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .page a:hover span:not(.on) { border-color: var(--bmgj-brand); }
+
+/* FAQ 글 보기: 답변 본문은 원본 편집기가 글자마다 크기(12px)·글꼴(arial)·파란색을 직접 넣어 두어 화면의 다른 글보다
+   작고 달라 보인다. 본문 안에서는 크기·글꼴을 화면 기본으로 맞추고, 파란 강조만 초록으로 바꾼다(빨강 등 다른 강조색은 그대로). */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents td.con_text :is(p, span, font, div, li, td, th, b, strong) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: 1.7 !important;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents td.con_text table :is(td, th) { font-size: 14px !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents td.con_text :is(
+  [style*="color:#0000" i], [style*="color: #0000" i], [style*="color:blue" i], [style*="color: blue" i]
+) {
+  color: var(--bmgj-brand) !important;
+}
+/* 답변 안의 표는 첫 줄이 머리 줄인데 원본이 일반 칸(td)으로 만들어 구분이 안 된다 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents td.con_text table tr:first-child > td {
+  background-color: var(--bmgj-card) !important;
+  font-weight: 600 !important;
+  color: var(--bmgj-text-sub) !important;
+}
+/* 글 보기의 "목록" 버튼(원본 회색 input) → 초록 테두리 버튼 */
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .btnArea span.button { background: none !important; border: 0 !important; padding: 0 !important; }
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .btnArea span.button :is(input, a) {
+  height: 40px;
+  padding: 0 20px !important;
+  border: 1px solid var(--bmgj-brand) !important;
+  border-radius: 10px;
+  background: var(--bmgj-surface) !important;
+  font: inherit;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--bmgj-brand) !important;
+  cursor: pointer;
+}
+html.bmgj-sub[data-bmgj-a-r01-r04="faq"] #contents .btnArea span.button :is(input, a):hover { background: var(--bmgj-highlight-bg) !important; }
 
 /* ───────────── A-R04 고객센터안내 ─────────────
    원본: 안내 상자 · 챗봇상담(상담코너 바로가기 버튼, 접속방법, QR) · 인터넷·전화·문자·서면 상담.
