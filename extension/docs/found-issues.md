@@ -31,7 +31,25 @@
 - 위치: `extension/src/content/main.tsx`의 `findOriginalDom()` 호출, `extension/src/content/mount.ts`의 `findOriginalDom()`
 - 고칠 방향: (아직 정하지 않음) 안내 페이지가 뜨는 경우에 화면을 어떻게 보여 줄지 먼저 정해야 한다.
 
+### 하위 페이지 게시판의 쪽 번호 중 지금 쪽이 아닌 번호가 작게 위로 치우침
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 공통 틀은 쪽 번호(`.page a span`)를 둥근 상자로 바꾸지만, 원본 `span.off`(지금 쪽이 아닌 번호)에 남은 여백·정렬 때문에 그 번호만 글자가 작게 위로 치우친다(예: FAQ 목록의 `2`). A-R03 FAQ는 그 페이지 CSS에서만 맞췄다.
+- 위치: `extension/src/subpage/content.css`의 `html.bmgj-sub #contents .page a span` 규칙
+- 고칠 방향: 같은 규칙에 `box-sizing: border-box; padding: 0; line-height: 1; font-size: 14px` 등을 더해 `.on`과 `.off`를 같은 크기 상자로 맞춘다. 그 뒤 `a-r01-r04.css`의 쪽 번호 규칙은 지울 수 있다.
+
 ## 고칠 만한 것
+
+### 하위 페이지 안내 상자(.board_box)가 패널 너비보다 좁음
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 원본 CSS가 `.board_box`에 `max-width: 708px`를 준다. 공통 틀은 `width: auto`만 풀어서, 패널이 넓은 데스크톱에서 안내 상자만 708px로 좁게 남는다(예: FAQ, 고객센터안내의 맨 위 안내 상자). A-R01~A-R04는 그 페이지 CSS에서만 풀었다.
+- 위치: `extension/src/subpage/content.css`의 `/* ── 원본 회색 상자(.board_box 등) … */` 규칙
+- 고칠 방향: 같은 규칙에 `max-width: none !important`를 더한다. 그 뒤 `a-r01-r04.css`의 `max-width` 규칙은 지울 수 있다.
+
+### 하위 페이지 본문의 강조 글자(em.em_blue)가 파란색으로 남음
+- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
+- 문제: 원본 강조 글자 `em.em_blue`(예: 고객센터안내의 1588-9090)는 파란색(#0861BC)이라 초록 새 화면에서 혼자 튄다. A-R01~A-R04는 그 페이지 CSS에서만 초록 굵은 글자로 바꿨다.
+- 위치: `extension/src/subpage/content.css`
+- 고칠 방향: 공통 본문 규칙에 `em.em_blue`(그리고 `.cr_blue` 등 원본 파란 강조 클래스)를 브랜드 색으로 바꾸는 규칙을 둔다. 그 뒤 `a-r01-r04.css`의 같은 규칙은 지울 수 있다.
 
 ### 병무민원 세부 화면 공통 틀의 select 최소 너비 때문에 조회 조건 칸이 꺾임
 - 발견: 2026-12-02, aswe0810m, P-A-R01~R03 작업(`feature/p-a-r01-r03-pages`)
