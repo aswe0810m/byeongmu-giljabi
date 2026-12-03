@@ -1,0 +1,26 @@
+/* 접수취소의 한 문단 안에 섞인 확인 문구와 '예' 버튼을 세로로 가운데 정렬한다. */
+html.bmgj-page-frame #contents p[data-bmgj-page="action"] {
+  display: block;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 1.6;
+}
+html.bmgj-page-frame #contents p[data-bmgj-page="action"] > br { display: none; }
+/* 원문의 &nbsp;가 별도 flex 항목이 되어 간격을 벌리지 않게 문단 흐름을 유지한다. */
+html.bmgj-page-frame #contents p[data-bmgj-page="action"] span.button {
+  display: flex !important;
+  width: max-content !important;
+  margin: 14px auto 0 !important;
+}
+html.bmgj-page-frame #contents p[data-bmgj-page="action"] span.button.blue > a {
+  box-sizing: border-box;
+  width: 120px !important;
+  min-width: 120px;
+  height: 44px !important;
+  min-height: 44px;
+  padding: 0 24px !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+}
