@@ -11,6 +11,17 @@
         "https://www.mma.go.kr/*",
         "https://mwpt.mma.go.kr/*"
       ],
+      "css": [
+        "preload.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.mma.go.kr/*",
+        "https://mwpt.mma.go.kr/*"
+      ],
       "js": [
         "content.js"
       ],

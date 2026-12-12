@@ -25,6 +25,7 @@ import { registerAR01R04 } from '../a-r01-r04/register';
 import { startHospitalFrame } from '../a-r01-r04/hospitalFrame';
 import styles from '../ui/styles.css?inline';
 import { ROOT_ID, ensureRoot, findOriginalDom, removeRoot, restoreOriginal } from './mount';
+import { revealPage } from '../preload/reveal';
 
 function isMainPage(): boolean {
   return location.pathname === '/' || location.pathname === '/index.do';
@@ -178,4 +179,5 @@ async function start(): Promise<void> {
   );
 }
 
-start().catch(fail);
+// 시작을 마치면(오류로 끝나도) 처음 로딩 때 가려 둔 화면을 보이게 한다(preload, 사용자 결정 2026-12-12).
+start().catch(fail).finally(revealPage);
