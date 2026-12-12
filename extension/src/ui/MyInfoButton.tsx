@@ -117,17 +117,20 @@ export function MyInfoWidget({ isMainPage }: { isMainPage: boolean }) {
           <MyInfoPanel id={PANEL_ID} focusOnOpen={focusOnOpen && pinned} isMainPage={isMainPage} onClose={close} />
         </div>
       )}
-      <button
-        ref={buttonRef}
-        type="button"
-        className="bmgj-float"
-        aria-expanded={shown}
-        aria-controls={PANEL_ID}
-        onClick={toggle}
-      >
-        <User size={18} strokeWidth={1.75} aria-hidden="true" />
-        내 정보
-      </button>
+      {/* 사용자 결정(2026-12-12): 내 정보 창이 열려 있는 동안에는 내 정보 버튼을 숨긴다(닫기는 창의 아래 화살표) */}
+      {!shown && (
+        <button
+          ref={buttonRef}
+          type="button"
+          className="bmgj-float"
+          aria-expanded={shown}
+          aria-controls={PANEL_ID}
+          onClick={toggle}
+        >
+          <User size={18} strokeWidth={1.75} aria-hidden="true" />
+          내 정보
+        </button>
+      )}
     </>
   );
 }
