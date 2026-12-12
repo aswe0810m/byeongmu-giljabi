@@ -89,7 +89,11 @@ export function hasPageFrame(frame: HTMLIFrameElement): boolean {
 export function fitFrame(frame: HTMLIFrameElement, extra: number): void {
   const doc = frameDocument(frame);
   if (!doc?.body) return;
+  // 높이를 잠깐 0으로 만드는 순간 바깥 페이지가 짧아져 스크롤이 맨 위로 튄다(프레임 안 버튼을 누르거나 내용이 펼쳐질 때).
+  // 같은 흐름 안에서 원래 스크롤 위치로 되돌려 화면이 움직이지 않게 한다(버그 수정 2026-12-12).
+  const { scrollX, scrollY } = window;
   frame.height = '0';
   // +2: 소수점 높이 때문에 프레임 안에 스크롤 막대가 생기지 않게
   frame.height = String(doc.body.scrollHeight + extra + 2);
+  if (window.scrollX !== scrollX || window.scrollY !== scrollY) window.scrollTo(scrollX, scrollY);
 }
