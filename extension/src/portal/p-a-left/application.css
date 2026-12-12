@@ -1,0 +1,47 @@
+/* p-a-left: 통합지원서 작성(P-A-M10) 화면에만 넣는 프레임 CSS(공통 틀 frame.css 뒤에 붙음, 사용자 요청 2026-12-12).
+   학력사항 표(#hrsh): 공통 틀의 드롭다운 최소 너비(200px) 때문에 학제·학년·졸업구분 열이 넓어지고 학교명 칸이 80px로 좁아져
+   긴 학교명이 잘렸다. 열 비율을 고정해 학교명·전공학과를 넓히고, 드롭다운은 칸 너비에 맞추고, 초기화 글자가 꺾이지 않게 한다.
+   원본 표는 <col>로 열 너비를 정하므로(table-layout: fixed에서는 col이 머리 칸보다 우선) col에 비율을 준다. */
+html.bmgj-page-frame #contents table#hrsh { table-layout: fixed; }
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(1) { width: 8% !important; }  /* 구분 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(2) { width: 29% !important; } /* 학교명 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(3) { width: 12% !important; } /* 학제 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(4) { width: 18% !important; } /* 전공학과 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(5) { width: 12% !important; } /* 학년 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(6) { width: 12% !important; } /* 졸업구분 */
+html.bmgj-page-frame #contents #hrsh col:nth-of-type(7) { width: 9% !important; }  /* 초기화 */
+html.bmgj-page-frame #contents #hrsh :is(th, td) {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  word-break: keep-all;
+}
+/* 학교명·전공학과: 입력칸과 돋보기 버튼을 한 줄에, 돋보기는 입력칸 가운데 높이에 */
+html.bmgj-page-frame #contents #hrsh td:has(> input[type="text"]) { white-space: nowrap; }
+html.bmgj-page-frame #contents #hrsh td > input[type="text"] {
+  box-sizing: border-box;
+  width: calc(100% - 26px) !important;
+  min-width: 0;
+  padding: 0 10px !important;
+  text-overflow: ellipsis;
+}
+html.bmgj-page-frame #contents #hrsh td > input[type="text"] + a {
+  display: inline-block;
+  margin-left: 4px;
+  line-height: 0;
+  vertical-align: middle;
+}
+html.bmgj-page-frame #contents #hrsh td > input[type="text"] + a img { vertical-align: middle; }
+/* 드롭다운: 칸 너비에 맞추고, 졸업구분에만 붙은 원본 아래 여백(mb5px) 때문에 위로 뜨지 않게 */
+html.bmgj-page-frame #contents #hrsh select {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-top: 0;
+  margin-bottom: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 26px !important;
+}
+html.bmgj-page-frame #contents #hrsh td > select + select { margin-top: 6px; }
+/* 초기화: 글자가 세로로 꺾이지 않게 한 줄로, 좌우 여백을 줄여 칸 안에 */
+html.bmgj-page-frame #contents #hrsh .button { margin: 0 !important; white-space: nowrap; }
+html.bmgj-page-frame #contents #hrsh .button > a { padding-left: 14px !important; padding-right: 14px !important; }
