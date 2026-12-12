@@ -12,6 +12,7 @@ import type { Education, License, Profile } from './profile';
 import {
   PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_HASH, PROFILE_SYNC_KEY, cleanProfile, emptyEducation, emptyProfile, profileFromStorage,
 } from './profile';
+import { DEFAULT_PREFS, loadPrefs, subscribePrefs, type Prefs } from '../storage/prefs';
 
 const APPLICATION_PATH = '/caisBMHS/dmem/dmem/mwgr/gjwn/moveTHJWSJSGBJeongBoIR_M.do';
 const APPLICATION_MENU = '22041';
@@ -522,21 +523,31 @@ function mountTools(): boolean {
 /** 병무민원 통합지원서 작성 화면이 열린 프레임에서 실행한다. */
 export function startProfileSync(): void {
   if (location.pathname !== APPLICATION_PATH) return;
+  // 원래 화면 보기에서는 박스를 붙이지 않고, 이미 붙어 있으면 뗀다(버그 수정 2026-12-12).
+  // 병무민원 바깥 틀과 같은 화면 설정(bmgj.prefs의 viewMode)을 따르고, 설정이 바뀌면 바로 붙이거나 뗀다.
+  let enabled = false;
   let timer: number | undefined;
   const schedule = () => {
-    if (timer !== undefined) return;
+    if (timer !== undefined || !enabled) return;
     timer = window.setTimeout(() => {
       timer = undefined;
-      mountTools();
+      if (enabled) mountTools();
     }, 300);
   };
-  schedule();
+  const applyPrefs = (prefs: Prefs) => {
+    enabled = prefs.viewMode !== 'original';
+    if (enabled) schedule();
+    else document.getElementById(TOOLS_ID)?.remove();
+  };
+  void loadPrefs().then(applyPrefs).catch(() => applyPrefs({ ...DEFAULT_PREFS }));
+  const unsubscribe = subscribePrefs(applyPrefs);
   // 원본이 표를 늦게 그리거나 다시 그리면 버튼을 다시 붙인다.
-  const observer = new MutationObserver(() => { if (!document.getElementById(TOOLS_ID)) schedule(); });
+  const observer = new MutationObserver(() => { if (enabled && !document.getElementById(TOOLS_ID)) schedule(); });
   observer.observe(document.documentElement, { subtree: true, childList: true });
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
     observer.disconnect();
+    unsubscribe();
     window.clearTimeout(timer);
   }, { once: true });
 }
