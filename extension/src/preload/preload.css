@@ -1,0 +1,12 @@
+/* preload: 확장 화면이 준비되기 전에 원본 병무청·병무민원 화면이 잠깐 보이지 않게 한다(사용자 결정 2026-12-12).
+   manifest의 content_scripts에서 맨 위 문서에만 document_start(화면을 그리기 전)로 넣는다.
+   content/main.tsx가 시작을 마치면 <html>에 bmgj-preload-ready를 붙여 다시 보이게 한다(src/preload/reveal.ts).
+   확장 스크립트가 오류로 끝나지 못해도 화면이 비어 있지 않도록 3초 뒤에는 애니메이션으로 저절로 보이게 한다.
+   (visibility에 !important를 쓰면 애니메이션이 덮지 못하므로 쓰지 않는다.) */
+html:not(.bmgj-preload-ready) body {
+  visibility: hidden;
+  animation: bmgj-preload-reveal 0s linear 3s forwards;
+}
+@keyframes bmgj-preload-reveal {
+  to { visibility: visible; }
+}
