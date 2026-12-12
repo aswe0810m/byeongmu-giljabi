@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEARCH_MAX, normalizeText, searchAllMenu } from '../catalog/search';
 import type { MenuCategory, MenuEntry } from '../menu/readAllMenu';
 import { useModal } from './useModal';
+import { newTabProps, opensInNewTab } from '../site-switch/sameTab';
 
 interface AllMenuDialogProps {
   menu: MenuCategory[];
@@ -10,7 +11,7 @@ interface AllMenuDialogProps {
 }
 
 function linkProps(entry: MenuEntry) {
-  return entry.newTab ? { href: entry.href, target: '_blank', rel: 'noopener noreferrer' } : { href: entry.href };
+  return { href: entry.href, ...newTabProps(entry.href, entry.newTab) }; // 병무청 ↔ 병무민원은 같은 탭(site-switch)
 }
 
 function NewTab({ show }: { show: boolean }) {
@@ -109,7 +110,7 @@ export function AllMenuDialog({ menu, onClose }: AllMenuDialogProps) {
                       <span className="bmgj-allmenu-path">{hit.path.join(' › ')}</span>
                       <span className="bmgj-allmenu-label">
                         {hit.entry.label}
-                        <NewTab show={hit.entry.newTab} />
+                        <NewTab show={opensInNewTab(hit.entry.href, hit.entry.newTab)} />
                       </span>
                     </a>
                   </li>
@@ -145,7 +146,7 @@ export function AllMenuDialog({ menu, onClose }: AllMenuDialogProps) {
                       {section.link ? (
                         <a className="bmgj-allmenu-sec-title" {...linkProps(section.link)}>
                           {section.label}
-                          <NewTab show={section.link.newTab} />
+                          <NewTab show={opensInNewTab(section.link.href, section.link.newTab)} />
                         </a>
                       ) : (
                         <h4 className="bmgj-allmenu-sec-title">{section.label}</h4>
@@ -156,7 +157,7 @@ export function AllMenuDialog({ menu, onClose }: AllMenuDialogProps) {
                             <li key={`${item.href}|${item.label}`}>
                               <a className="bmgj-allmenu-item" {...linkProps(item)}>
                                 {item.label}
-                                <NewTab show={item.newTab} />
+                                <NewTab show={opensInNewTab(item.href, item.newTab)} />
                               </a>
                             </li>
                           ))}

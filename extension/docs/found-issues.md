@@ -56,9 +56,3 @@
 - 문제: 공통 틀이 프레임 안 select에 최소 너비 200px를 준다. 한 칸에 select 두 개나 select + 버튼이 있는 조회 표(예: 검사 희망일정 조회의 검사년월·검사반)에서는 한 줄에 들어가지 않고 아래로 꺾인다. 검사 희망일정 조회는 그 화면 CSS(`p-a-r01-r03/hopeSchedule.css`)로만 막았다.
 - 위치: `extension/src/portal/page/frame.css`의 `#contents select { … min-width: 200px; }`
 - 고칠 방향: 한 칸에 입력칸이 여러 개면 최소 너비를 줄이는 규칙을 공통 틀에 둔다. 그 뒤 `hopeSchedule.css`의 너비 규칙은 지울 수 있다.
-
-### 병무청 ↔ 병무민원을 같은 탭으로 이동
-- 발견: 2026-11-26, 이재혁, A-M01·A-M04·A-M05 작업(`feature/a-m01-m05`). 내 정보 작업(PR #12)에서도 다시 나옴.
-- 문제: 지금은 병무청 화면에서 병무민원으로 가는 링크 일부가 새 탭으로 열린다(헤더의 `병무민원`, 메뉴 카드 중 `newTab: true`인 링크). 병무민원 화면의 병무청 로고는 같은 탭이라 두 방향이 다르다.
-- 위치: `extension/src/ui/Header.tsx`(`병무민원` 링크), `extension/src/catalog/cards.ts`(`newTab`)
-- 고칠 방향: 이재혁의 이전 구현이 이재혁 컴퓨터의 `backup/lee-jaehyeok` 브랜치 `59049e8` 커밋에 있다. 어느 링크까지 같은 탭으로 바꿀지 먼저 정해야 한다.

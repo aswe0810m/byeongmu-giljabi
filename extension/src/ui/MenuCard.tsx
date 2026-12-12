@@ -4,6 +4,7 @@ import {
   Headset, MapPin, Megaphone, Printer, Search, ShieldCheck, Store, Wallet,
 } from 'lucide-react';
 import type { HomeCard, IconKey, MenuLink } from '../catalog/cards';
+import { newTabProps, opensInNewTab } from '../site-switch/sameTab';
 
 export const ICONS: Record<IconKey, LucideIcon> = {
   megaphone: Megaphone,
@@ -33,7 +34,7 @@ interface MenuCardProps {
 }
 
 function linkTarget(link: MenuLink) {
-  return link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  return newTabProps(link.href, link.newTab); // 병무청 ↔ 병무민원은 같은 탭(site-switch)
 }
 
 function NewTabMark() {
@@ -65,7 +66,7 @@ export function MenuCard({ card, expanded, onToggle, tag }: MenuCardProps) {
           {tile}
           <span className="bmgj-card-title">
             {card.title}
-            {link.newTab && <NewTabMark />}
+            {opensInNewTab(link.href, link.newTab) && <NewTabMark />}
           </span>
           <span className="bmgj-card-desc">{card.description}</span>
           {tagEl}
@@ -97,7 +98,7 @@ export function MenuCard({ card, expanded, onToggle, tag }: MenuCardProps) {
           <li key={link.href + link.label}>
             <a className="bmgj-sublink" href={link.href} {...linkTarget(link)}>
               {link.label}
-              {link.newTab && <NewTabMark />}
+              {opensInNewTab(link.href, link.newTab) && <NewTabMark />}
             </a>
           </li>
         ))}
