@@ -7,10 +7,10 @@ import { ChevronDown } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { GroupId } from '../catalog/cards';
 import { GROUP_LABELS } from '../catalog/cards';
-import { getPortalCard } from '../catalog/portalCards';
+import { PORTAL_HOME } from '../catalog/portalCards';
 import type { Profile, Target } from '../profile/profile';
 import {
-  PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_HASH, PROFILE_SYNC_KEY, TARGET_KEY,
+  PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_KEY, TARGET_KEY,
   cleanProfile, cleanTarget, countdown, emptyProfile, profileFromStorage, profileHasValue, tidyProfile,
 } from '../profile/profile';
 import type { RecruitCache } from '../profile/recruit';
@@ -27,7 +27,8 @@ import type { Prefs } from '../storage/prefs';
 import { clearPrefs, loadPrefs, saveGroup, saveViewMode, subscribePrefs } from '../storage/prefs';
 
 const GROUPS: GroupId[] = ['A', 'B'];
-const PORTAL_CONNECT_URL = `${getPortalCard('P-A-M06').links[0].href}${PROFILE_SYNC_HASH}`;
+// 병무민원 첫 화면(사용자 결정 2026-12-12). 예전에는 로그인 뒤 통합지원서 작성 안내로 바로 보냈다(PROFILE_SYNC_HASH).
+const PORTAL_CONNECT_URL = PORTAL_HOME;
 
 interface MyInfoPanelProps {
   id: string;

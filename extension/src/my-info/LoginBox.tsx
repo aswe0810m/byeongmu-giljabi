@@ -67,10 +67,11 @@ export function LoginBox({ connectUrl, syncedAt }: LoginBoxProps) {
     <div className="bmgj-profile-login">
       <div>
         <strong>병무청 공식 로그인</strong>
-        <p>병무민원에서 본인인증을 마치면 통합지원서 작성 안내가 자동으로 열려요. 안내에서 ‘예’를 누르면 지원서 위쪽의 ‘내 정보로 채우기’·‘내 정보에 가져오기’ 버튼을 쓸 수 있어요.</p>
+        <p>병무민원 첫 화면으로 이동해요. 본인인증 뒤 통합지원서 작성 화면에서는 지원서 위쪽의 ‘내 정보로 채우기’·‘내 정보에 가져오기’ 버튼을 쓸 수 있어요.</p>
       </div>
-      <a href={connectUrl} target="_blank" rel="noopener noreferrer" className="bmgj-profile-login-button">
-        병무민원 접속하기 ↗
+      {/* 같은 탭에서 연다(병무청 ↔ 병무민원 같은 탭 이동, 사용자 결정 2026-12-12) */}
+      <a href={connectUrl} className="bmgj-profile-login-button">
+        병무민원 접속하기
       </a>
       <p className="bmgj-profile-login-note">
         버튼을 누를 때만 지원서와 내 정보 사이에 값을 옮기고, 내 정보는 이 브라우저에만 저장해요.
