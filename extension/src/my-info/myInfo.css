@@ -262,3 +262,11 @@ select.bmgj-profile-input {
   text-underline-offset: 3px;
   color: #206947;
 }
+
+/* ── 닫기 버튼(사용자 결정 2026-12-12): × 글자 대신 아래 화살표 아이콘을 가운데에 */
+.bmgj-profile-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}

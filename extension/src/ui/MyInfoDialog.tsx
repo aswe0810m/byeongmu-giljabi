@@ -3,6 +3,7 @@
 // 모든 값은 이 브라우저(chrome.storage.local)에만 저장한다.
 // (사용자 결정 2026-11-26) 전역·예비군(B 그룹)은 지원 분야·D-Day 없이 인적사항과 화면 설정만 보여 줌.
 // 지원 분야는 목록에서 고르기, 로그인돼 있으면 공식 로그인 안내 대신 남은 시간, 인적사항 항목 변경(src/my-info).
+import { ChevronDown } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { GroupId } from '../catalog/cards';
 import { GROUP_LABELS } from '../catalog/cards';
@@ -307,7 +308,10 @@ export function MyInfoPanel({ id, focusOnOpen, isMainPage, onClose }: MyInfoPane
               : target ? '희망 분야와 인적사항을 한곳에서 관리합니다' : '지원 희망 분야를 먼저 선택해 주세요'}
           </p>
         </div>
-        <button type="button" className="bmgj-profile-close" aria-label="내 정보 닫기" onClick={onClose}>×</button>
+        {/* 사용자 결정(2026-12-12): 닫기 표시를 ×에서 아래 화살표로 */}
+        <button type="button" className="bmgj-profile-close" aria-label="내 정보 닫기" onClick={onClose}>
+          <ChevronDown size={24} strokeWidth={2} aria-hidden="true" />
+        </button>
       </div>
 
       <div className="bmgj-profile-scroller">
