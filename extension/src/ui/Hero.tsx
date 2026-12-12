@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { GroupId, HomeCard } from '../catalog/cards';
 import { getCard } from '../catalog/cards';
+import { newTabProps } from '../site-switch/sameTab';
 
 const EYEBROW = '나의 병역 여정, 조금 더 가볍게';
 
@@ -47,7 +48,7 @@ export function Hero({ group, content = HERO, resolveCard = getCard }: HeroProps
         <a
           className="bmgj-hero-btn"
           href={link.href}
-          {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          {...newTabProps(link.href, link.newTab)}
         >
           {hero.button}
           <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />

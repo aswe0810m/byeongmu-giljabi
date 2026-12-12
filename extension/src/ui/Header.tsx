@@ -38,9 +38,8 @@ export function Header({
           {site === 'portal' ? (
             <a className="bmgj-site" href={PORTAL_HOME} aria-current="page">병무민원</a>
           ) : (
-            <a className="bmgj-site" href={PORTAL_URL} target="_blank" rel="noopener noreferrer">
-              병무민원<span className="bmgj-sr-only">(새 탭)</span>
-            </a>
+            // 병무청 → 병무민원도 같은 탭(site-switch, 사용자 결정 2026-12-12)
+            <a className="bmgj-site" href={PORTAL_URL}>병무민원</a>
           )}
         </nav>
         <span className="bmgj-unofficial">비공식 도우미</span>
