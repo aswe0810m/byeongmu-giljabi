@@ -305,7 +305,11 @@ export async function refreshRecruit(force = false): Promise<{ updated: boolean;
     const links = boardLinks(await fetchDoc(RECRUIT_BOARD_URL)).slice(0, 22);
     for (const group of [links.slice(0, 8), links.slice(8, 16), links.slice(16, 22)]) {
       await Promise.all(group.map(async (link) => {
-        try { records.push(...notice(await fetchDoc(link.url), link)); } catch { /* 공고 하나 실패는 건너뜀 */ }
+        try {
+          records.push(...notice(await fetchDoc(link.url), link));
+        } catch (error) {
+          console.warn('[bmgj] recruit notice skipped', link.url, error); // 공고 하나 실패는 건너뜀
+        }
       }));
     }
     const cleaned = unique(records);
@@ -315,7 +319,10 @@ export async function refreshRecruit(force = false): Promise<{ updated: boolean;
       try {
         const found = await latestSpecialNotice(board);
         if (found) posted[board.branch] = found;
-      } catch { /* 한 군 실패는 건너뜀(그 군은 예전처럼 모집 구분으로 찾는다) */ }
+      } catch (error) {
+        // 한 군 실패는 건너뜀(그 군은 예전처럼 모집 구분으로 찾는다).
+        console.warn('[bmgj] recruit special notice skipped', board.branch, error);
+      }
     }));
     const result: RecruitCache = { checkedAt: Date.now(), records: cleaned, source: '병무청 이달의 모집계획 및 각 군 모집계획', posted };
     await chrome.storage.local.set({ [RECRUIT_KEY]: result });
