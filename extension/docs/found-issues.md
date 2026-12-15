@@ -56,3 +56,51 @@
 - 문제: 공통 틀이 프레임 안 select에 최소 너비 200px를 준다. 한 칸에 select 두 개나 select + 버튼이 있는 조회 표(예: 검사 희망일정 조회의 검사년월·검사반)에서는 한 줄에 들어가지 않고 아래로 꺾인다. 검사 희망일정 조회는 그 화면 CSS(`p-a-r01-r03/hopeSchedule.css`)로만 막았다.
 - 위치: `extension/src/portal/page/frame.css`의 `#contents select { … min-width: 200px; }`
 - 고칠 방향: 한 칸에 입력칸이 여러 개면 최소 너비를 줄이는 규칙을 공통 틀에 둔다. 그 뒤 `hopeSchedule.css`의 너비 규칙은 지울 수 있다.
+
+### 느린 환경에서 첫 화면이 최대 3초 동안 비어 보임
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: `preload.css`가 `document_start`에 페이지를 숨기고, 다시 보이게 하는 `content.js`는 `document_idle`(페이지 로딩이 끝난 뒤)에 실행된다. 페이지 로딩이 느리면 3초 뒤 저절로 보이게 하는 장치가 동작할 때까지 빈 화면이 보인다.
+- 위치: `extension/manifest.json`의 `content_scripts`(`run_at`), `extension/src/preload/preload.css`(`animation … 3s`), `extension/src/preload/reveal.ts`
+- 고칠 방향: `content.js`의 실행 시점을 `document_end`로 당기거나, 숨기는 범위를 새 화면이 덮는 영역으로 줄인다.
+
+### 모든 iframe에 400KB 번들(content.js)이 들어감
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: `content.js`가 `all_frames: true`라서 React가 포함된 403KB 번들이 프레임마다 로드된다. 대부분의 프레임에서는 `window.top !== window` 검사 뒤 바로 끝난다.
+- 위치: `extension/manifest.json`의 `content_scripts`, `extension/src/content/main.tsx`(프레임 검사), `extension/vite.config.ts`
+- 고칠 방향: 프레임에서 할 일만 담은 가벼운 스크립트와 메인 화면용 번들을 나눠 빌드하고, 매니페스트에서 따로 등록한다.
+
+### 병무청 사이트 구조가 바뀌면 안내 없이 원본 화면으로 돌아감
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: 원본 사이트의 id·name(`#secrion`, `#tab2c1`, `chwideuk_yyyy` 등)과 메뉴 코드(`mc` 값 34개)를 코드에 고정해 두었다. 이것을 못 찾으면 원본 화면으로 돌아가고 `console.error`만 남겨서, 사용자는 왜 새 화면이 안 나오는지 알 수 없다.
+- 위치: `extension/src/subpage/start.tsx`(`subpage DOM not found`), `extension/src/content/main.tsx`(`render failed`), `extension/src/news/readNews.ts`, `extension/src/profile/profileSync.ts`, `extension/src/subpage/content.css`
+- 고칠 방향: 새 화면을 그리지 못했을 때 "일부 화면은 원본으로 표시됩니다" 같은 안내를 띄운다. 고정값은 한 파일로 모아 바뀌었을 때 고칠 곳을 줄인다.
+
+### 오류를 삼키는 빈 catch가 있음
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: 주석만 있고 처리가 없는 `catch {}`가 11곳 있다. 그중 공지 저장(`storageSet`)처럼 저장 실패가 사용자에게도 개발자에게도 보이지 않는 곳이 있다.
+- 위치: `extension/src/subpage/notice/noticeStore.ts`, `extension/src/subpage/notice/readBoard.ts`, `extension/src/profile/profileSync.ts`, `extension/src/profile/recruit.ts`, `extension/src/subpage/start.tsx`, `extension/src/content/main.tsx`, `extension/src/site-switch/sameTab.ts`, `extension/src/ui/MyInfoButton.tsx`
+- 고칠 방향: 무시해도 되는 곳은 그대로 두되, 저장·읽기 실패는 최소한 `console.warn`으로 남기고 사용자에게 영향이 있는 곳은 화면에 알린다.
+
+### 모집 일정(D-Day)이 공지 문구 형식에 의존함
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: 모집 일정을 게시판 글에서 정규식(날짜, `\d{2}-\d{1,2}회차` 등)으로 뽑는다. 공지 형식이 바뀌면 D-Day가 틀리거나 빠질 수 있는데, 실제 공지를 저장해 둔 테스트가 없다.
+- 위치: `extension/src/profile/recruit.ts`
+- 고칠 방향: 실제 공지 본문을 저장해 둔 테스트를 추가한다. 화면에 "마지막 확인 시각"과 원문 공지 링크를 함께 보여 준다.
+
+### 스타일 덮어쓰기가 !important 749개에 의존함
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: 원본 CSS를 덮어쓰려고 `!important`를 CSS에 704개, 스크립트 안 스타일에 45개 쓴다. 원본 CSS가 바뀌면 깨지기 쉽고, 덮어쓰는 화면이 늘수록 고치기 어려워진다.
+- 위치: `extension/src/**/*.css`, 스타일 문자열이 있는 `.ts`·`.tsx`
+- 고칠 방향: 덮어쓰는 화면이 더 늘기 전에 반복되는 규칙을 공통 규칙으로 묶는다(`html.bmgj-sub` 같은 상위 선택자로 우선순위를 확보).
+
+### 매니페스트에 description과 icons가 없음
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: `manifest.json`에 `description`과 `icons`가 없어 확장 프로그램 목록에 설명과 아이콘이 보이지 않는다. 크롬 웹 스토어에 올릴 때도 필요하다.
+- 위치: `extension/manifest.json`
+- 고칠 방향: 한 줄 설명과 16·48·128px 아이콘을 추가한다. 병무청 로고는 쓰지 않는다(README 설계 원칙).
+
+### 내 정보의 "저장된 정보 삭제"가 인적사항만 지움
+- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
+- 문제: "저장된 정보 삭제"는 인적사항 키 3개(`bmgj.personalProfile.v1`·`v2`, `bmgj.personalProfileSync.v1`)만 지운다. 지원 희망 분야(`bmgj.desiredRole.v1`)와 로그인 상태 기록(`bmgj.portalLogin.v1`)은 남는다. "이 브라우저에만 저장"이라는 안내와 맞추려면 한 번에 모두 지울 수 있어야 한다.
+- 위치: `extension/src/ui/MyInfoDialog.tsx`의 `removeProfile`
+- 고칠 방향: 내 정보에 "모두 지우기"를 하나 두고, 확장이 저장한 `bmgj.` 키를 모두 지운다.
