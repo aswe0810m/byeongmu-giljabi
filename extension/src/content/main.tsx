@@ -22,6 +22,7 @@ import { startSubpage } from '../subpage/start';
 import { registerAM01M05 } from '../a-m01-m05/register';
 import { registerAR05 } from '../a-r05/register';
 import { registerAR01R04 } from '../a-r01-r04/register';
+import { registerBM01M03 } from '../b-m01-m03/register';
 import { startHospitalFrame } from '../a-r01-r04/hospitalFrame';
 import styles from '../ui/styles.css?inline';
 import { ROOT_ID, ensureRoot, findOriginalDom, removeRoot, restoreOriginal } from './mount';
@@ -150,6 +151,7 @@ async function start(): Promise<void> {
     registerAM01M05();
     registerAR05();
     registerAR01R04(); // 병무청 하위 페이지: A 더보기 카드 4개(a-r01-r04)
+    registerBM01M03(); // 병무청 하위 페이지: B 위쪽 카드 중 병무청 페이지 3개(b-m01-m03)
     if (await startSubpage()) return;
     startWidgetOnly();
     return;
