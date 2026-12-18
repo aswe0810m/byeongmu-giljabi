@@ -14,6 +14,7 @@ import { registerPARight } from '../portal/p-a-right/register';
 import { registerPAR01R03 } from '../portal/p-a-r01-r03/register';
 import { registerPAR04R07 } from '../portal/p-a-r04-r07/register';
 import { registerPAR08R11 } from '../portal/p-a-r08-r11/register';
+import { registerPBR01R04 } from '../portal/p-b-r01-r04/register';
 import { openProfileGuideAfterLogin, startProfileSync } from '../profile/profileSync';
 import { findPortalFrame, readPortalMenu, restoreFrame } from '../portal/portalDom';
 import { MyInfoWidget } from '../ui/MyInfoButton';
@@ -23,6 +24,7 @@ import { YEBIGUN_HOST } from '../subpage/subpageDom';
 import { registerAM01M05 } from '../a-m01-m05/register';
 import { registerAR05 } from '../a-r05/register';
 import { registerAR01R04 } from '../a-r01-r04/register';
+import { registerBM01M03 } from '../b-m01-m03/register';
 import { registerBR01R05 } from '../b-r01-r05/register';
 import { startHospitalFrame } from '../a-r01-r04/hospitalFrame';
 import styles from '../ui/styles.css?inline';
@@ -106,6 +108,7 @@ async function startPortal(): Promise<void> {
   registerPAR01R03(); // 병무민원 세부 화면: 입영 준비 더보기 카드 3개(p-a-r01-r03)
   registerPAR04R07(); // 병무민원 세부 화면: 입영 준비 더보기 카드 4개(p-a-r04-r07)
   registerPAR08R11(); // 병무민원 세부 화면: 접수취소·육군 추가모집·서류제출·선발취소
+  registerPBR01R04(); // 병무민원 세부 화면: 전역·예비군 더보기 카드 4개(p-b-r01-r04)
   const frame = findPortalFrame();
   if (!frame) return; // 팝업 등 틀이 없는 포털 화면
   openProfileGuideAfterLogin(frame);
@@ -161,6 +164,7 @@ async function start(): Promise<void> {
     registerAM01M05();
     registerAR05();
     registerAR01R04(); // 병무청 하위 페이지: A 더보기 카드 4개(a-r01-r04)
+    registerBM01M03(); // 병무청 하위 페이지: B 위쪽 카드 중 병무청 페이지 3개(b-m01-m03)
     registerBR01R05(); // 병무청 하위 페이지: B 더보기 카드(b-r01-r05)
     if (await startSubpage()) return;
     startWidgetOnly();

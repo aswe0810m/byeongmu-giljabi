@@ -1,0 +1,32 @@
+/* p-b-r01-r04 화면의 신청 양식 보정. 원본 입력칸·값·이벤트는 그대로 두고 배치만 바꾼다. */
+
+/* 동의/동의안함 같은 라디오 묶음: 공통 틀은 라디오 오른쪽 여백만 있어 앞 선택지의 글자와 다음 라디오가 붙는다. */
+html.bmgj-page-frame #contents input[type="radio"] + label { margin-right: 20px; }
+html.bmgj-page-frame #contents input[type="radio"] + label:last-of-type { margin-right: 0; }
+
+/* 전자우편 칸(td.td_email): 아이디 칸을 넓히고 `@`를 입력칸 높이 가운데에 맞춘다. */
+html.bmgj-page-frame #contents td.td_email > input[type="text"]:first-of-type { width: 200px !important; }
+html.bmgj-page-frame #contents td.td_email > span {
+  display: inline-block;
+  margin: 0 6px;
+  line-height: 44px;
+  vertical-align: middle;
+  color: var(--text-sub);
+}
+
+/* 사전 여비지급 신청: 원본에서 `신청구분` 표가 유의사항 영역(div.layout_h3) 안에 있어
+   영역 전체가 안내 상자로 칠해지면 표도 안내문처럼 보인다. 이 영역만 상자를 풀고
+   안내 목록(ul.list)에 상자를 주어, 표는 상자 밖 일반 입력 표로 보이게 한다. */
+html.bmgj-page-frame #contents [data-bmgj-page="note"]:has(> table[data-bmgj-page="form"]) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+html.bmgj-page-frame #contents [data-bmgj-page="note"]:has(> table[data-bmgj-page="form"]) > ul.list {
+  margin: 12px 0 0 !important;
+  padding: 20px 24px 22px !important;
+  border: 1px solid var(--note-border) !important;
+  border-radius: 18px;
+  background: var(--note-bg) !important;
+}
+html.bmgj-page-frame #contents [data-bmgj-page="note"]:has(> table[data-bmgj-page="form"]) > table[data-bmgj-page="form"] { margin-top: 20px !important; }
