@@ -1,0 +1,268 @@
+/* B-M01~B-M03 페이지만의 본문 꾸밈(docs/b-m01-m03.md).
+   제목·목록·표·상자·탭·버튼·만족도 조사 모양은 공통 content.css가 맡고, 여기에는 이 페이지들에만 필요한 것만 둔다.
+   요소를 옮기거나 새로 만들지 않고 CSS로 보이는 배치만 바꾼다. 공통 틀이 새 화면일 때만 <html>에
+   data-bmgj-b-m01-m03을 붙이므로(register.ts) 원래 화면에서는 적용되지 않는다. */
+
+/* ───────────── 세 페이지 공통 ───────────── */
+
+/* 원본 편집기가 넣은 파란 글자(style="color: rgb(0, 0, 255)")와 파란 강조(em.em_blue)를 초록으로.
+   바로가기 버튼 안의 파란 글자는 버튼 글자색을 따르게 한다. */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents [style*="color: rgb(0, 0, 255)"],
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents em.em_blue {
+  color: var(--bmgj-brand) !important;
+  font-style: normal;
+  font-weight: 700;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents span.button a [style*="color"] { color: inherit !important; font-weight: inherit; }
+
+/* 정의 목록(dl.list: 훈련종류·소집권자·벌칙, 전화·팩스 등): 원본은 dt/dd가 float로 붙어 줄이 어긋난다 → 2열 격자 */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents dl.list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 8px 0 12px !important;
+  padding: 0 !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents dl.list > dt,
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents dl.list > dd {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  line-height: 1.6;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents dl.list > dt { font-weight: 600; color: var(--bmgj-text-sub); white-space: nowrap; }
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents dl.list > dd { color: var(--bmgj-text); }
+/* 작은 제목(h5): 원본 파란 네모 아이콘 대신 보조 글자색 굵은 글자 */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents h5 {
+  margin: 14px 0 4px !important;
+  padding: 0 !important;
+  background: none !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--bmgj-text-sub) !important;
+}
+/* 목록 문장 안의 바로가기 버튼은 한 줄 높이에 맞게 작게(글머리 점과 줄이 어긋나지 않게) */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents :is(li, p) span.button { margin: 0 0 0 6px; vertical-align: baseline; }
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents :is(li, p) span.button a {
+  min-height: 0;
+  padding: 1px 12px !important;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+/* 원본의 고정 너비 표(table_col_720px)는 패널 너비에 맞춘다 */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents table { width: 100% !important; }
+
+/* 소제목 뒤에 붙은 설명(<h4>신청시기<span> : 소집일자 5일전까지</span>)은 보통 굵기로 */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents h4 > span:not(.button) { font-weight: 400; color: var(--bmgj-text); }
+
+/* 소제목 자리에 바로가기 버튼만 있는 경우(예: 동원훈련 지방청 담당연락처 안내): 막대 없이 버튼으로 */
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents h4:has(> span.button:only-child) { padding-left: 0 !important; }
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents h4:has(> span.button:only-child)::before { display: none; }
+html.bmgj-sub[data-bmgj-b-m01-m03] #contents h4 > span.button:only-child a { font-size: 15px !important; }
+
+/* ───────────── B-M01 병적증명서 등 발급안내 ─────────────
+   원본 맨 위 표(구분 · 신청 바로가기 · 참고 사항, 7줄)는 "무엇을 발급받을지" 고르는 목록이라 카드 격자로 보여 준다.
+   표 요소는 그대로 두고 display만 바꾼다. 첫 tbody는 머리 줄(구분·신청 바로가기·참고 사항)이라 숨긴다. */
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child {
+  overflow: visible !important;
+  margin: 0 0 12px !important;
+  border: 0;
+  border-radius: 0;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table {
+  display: block;
+  border: 0 !important;
+  background: none;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > colgroup,
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:first-of-type {
+  display: none;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr {
+  display: grid;
+  grid-template-areas: "title" "note" "button";
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 16px;
+  background: var(--bmgj-card);
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > :is(th, td) {
+  display: block;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: left !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > th {
+  grid-area: title;
+  font-size: 17px;
+  font-weight: 700 !important;
+  color: var(--bmgj-text) !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > td:nth-of-type(1) { grid-area: button; }
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > td:nth-of-type(2) {
+  grid-area: note;
+  font-size: 14px;
+  color: var(--bmgj-text-sub);
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > td:nth-of-type(1) span.button,
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > td:nth-of-type(1) span.button a {
+  display: flex;
+  justify-content: center;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .table_scroll:first-child > table > tbody:last-of-type > tr > td:nth-of-type(1) span.button a {
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* 아래 안내(병적증명서 · 군입영 사실 확인 · 복무확인서 · 전역증 · 병적기록표)는 항목마다 구분선 */
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents > .layout_h3 {
+  margin: 0 !important;
+  padding: 8px 0 20px !important;
+  border-bottom: 1px solid var(--bmgj-border);
+}
+/* 지방청 민원실 연락처: 전화·팩스 목록에서 원본이 PC에 보여 주는 쪽만 남긴다(전화번호는 같은 값이 두 번 들어 있음) */
+html.bmgj-sub[data-bmgj-b-m01-m03="certificate"] #contents td dl.list > dd.skip_b { display: none; }
+
+/* ───────────── B-M02 병력동원훈련소집(탭 4개) ─────────────
+   "동원훈련과 일반예비군훈련의 차이점": 한 상자(.layout_h5) 안에 h5·dl이 두 쌍 있다 → 두 칸 비교 카드. */
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .layout_h5:has(> h5 + dl.list ~ h5 + dl.list) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-template-rows: auto 1fr;
+  column-gap: 14px;
+  margin: 12px 0 !important;
+  padding: 0 !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .layout_h5:has(> h5 + dl.list ~ h5 + dl.list) > h5 {
+  margin: 0 !important;
+  padding: 12px 18px !important;
+  border: 1px solid var(--bmgj-highlight-border);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--bmgj-highlight-bg) !important;
+  font-size: 16px !important;
+  font-weight: 700;
+  color: var(--bmgj-brand) !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .layout_h5:has(> h5 + dl.list ~ h5 + dl.list) > dl.list {
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  border: 1px solid var(--bmgj-highlight-border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--bmgj-surface);
+}
+
+/* 동원훈련 입영: 원본은 `지방청 담당연락처 안내` 줄을 훈련시간 표와 같은 .table_scroll 안(표 뒤)에 두었다.
+   표 상자 안에서 아래 띠처럼 보이게 한다. */
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .table_scroll > table + .layout_h4 {
+  margin: 0 !important;
+  padding: 4px 16px 10px !important;
+  border-top: 1px solid var(--bmgj-border);
+  background: var(--bmgj-card);
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .table_scroll > table + .layout_h4 > h4 { margin: 8px 0 4px !important; }
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents .table_scroll > table + .layout_h4 > p { margin: 0; font-size: 14px; color: var(--bmgj-text-sub); }
+
+/* 첫 안내(동원훈련 입영의 "병력동원훈련소집 대상", 동원훈련 연기의 "개요")는 요약 상자로 */
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents > .layout_h3:first-child > .layout_h4:first-of-type {
+  margin: 8px 0 16px !important;
+  padding: 4px 20px 8px !important;
+  border: 1px solid var(--bmgj-highlight-border);
+  border-radius: 16px;
+  background: var(--bmgj-highlight-bg);
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="training"] #contents > .layout_h3:first-child > .layout_h4:first-of-type > h4 { margin-top: 14px !important; }
+
+/* ───────────── B-M03 예비군 FAQ(탭 3개) ─────────────
+   원본: 목차 표(#tbContents) · 분야 제목(h3) · 질문마다 div.mb10#list_moveN(h4 질문 + ul.list 답) · `목차이동` 버튼.
+   질문 하나를 카드 하나로, 원본이 style 속성으로 칠한 파란 질문 글자와 파란 `목차이동` 버튼을 초록 테마로 바꾼다. */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] { scroll-behavior: smooth; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents [id^="list_move"],
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents #tbContents { scroll-margin-top: 96px; } /* 위에 고정된 머리줄이 있어도 질문이 가려지지 않게 */
+
+/* 목차 표: 질문 링크는 본문 글자색, 마우스를 올리면 밑줄 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents #tbContents td a { color: var(--bmgj-text); text-decoration: none; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents #tbContents td a:hover { color: var(--bmgj-brand); text-decoration: underline; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents #tbContents tbody th { white-space: nowrap; }
+
+/* 질문 카드 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] {
+  display: flow-root; /* 안의 float(목차이동 버튼)를 카드 안에 담는다 */
+  margin: 0 0 12px !important;
+  padding: 18px 22px 14px !important;
+  border: 1px solid var(--bmgj-border);
+  border-radius: 16px;
+  background: var(--bmgj-card);
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"]:target {
+  border-color: var(--bmgj-brand);
+  box-shadow: 0 0 0 3px var(--bmgj-highlight-bg);
+}
+/* 질문(h4): 왼쪽 막대 대신 Q 표시. 원본 style 속성의 파란색(#436fba)은 공통 규칙(!important)이 이미 덮는다 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] > h4 {
+  margin: 0 0 6px !important;
+  padding-left: 32px !important;
+  font-size: 16px !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] > h4::before {
+  content: "Q";
+  top: 0.05em;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bmgj-brand);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  color: #FFFFFF;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] p { color: var(--bmgj-text-sub); font-size: 14px; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] p:last-child { margin-bottom: 4px; }
+/* 답(ul.list 첫 단계): 답은 "A)"로 시작하므로 글머리 점을 빼고 질문 글자와 줄을 맞춘다 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] > ul.list > li { padding-left: 0 !important; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents div[id^="list_move"] > ul.list > li::before { display: none; }
+/* 분야 제목(h3) 아래 카드 묶음 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents > .layout_h3 > h3:not(:first-child),
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents > h3 { margin-top: 36px !important; }
+
+/* `목차이동` 버튼: 원본 style 속성(파란 바탕·고정 너비)을 공통 버튼과 같은 작은 둥근 버튼으로 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents span.tbMoveBtn {
+  float: right !important;
+  width: auto !important;
+  margin: 6px 0 0 12px;
+  border: 0 !important;
+  background: none !important;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents span.tbMoveBtn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 12px;
+  border: 1px solid var(--bmgj-highlight-border);
+  border-radius: 999px;
+  background: var(--bmgj-highlight-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--bmgj-link) !important;
+  text-decoration: none;
+}
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents span.tbMoveBtn a::before { content: "↑"; }
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents span.tbMoveBtn a:hover { border-color: var(--bmgj-brand); }
+/* 목차이동 버튼만 든 목록 줄(답 아래 빈 li)은 점을 숨긴다 */
+html.bmgj-sub[data-bmgj-b-m01-m03="faq"] #contents ul.list > li:has(> span.tbMoveBtn:only-child)::before { display: none; }
