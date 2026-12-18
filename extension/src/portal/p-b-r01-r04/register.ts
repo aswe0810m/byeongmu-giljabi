@@ -3,13 +3,15 @@
 import { getPortalCard } from '../../catalog/portalCards';
 import { registerPortalPages } from '../page/registry';
 import errorBackCss from './errorBack.css?inline';
+import formCss from './form.css?inline';
 
 const CARD_IDS = ['P-B-R01', 'P-B-R02', 'P-B-R03', 'P-B-R04'] as const;
 
 export function registerPBR01R04(): void {
   try {
-    // 신청 대상이 아니면 나오는 원본 안내 화면의 `돌아가기`를 다듬는 CSS(errorBack.css)를 네 화면에 같이 넣는다.
-    registerPortalPages(CARD_IDS.map((id) => ({ card: getPortalCard(id), frameCss: errorBackCss })));
+    // 네 화면에 같은 CSS를 넣는다: 대상이 아닐 때의 `돌아가기`(errorBack.css), 신청 양식 보정(form.css).
+    const frameCss = `${errorBackCss}\n${formCss}`;
+    registerPortalPages(CARD_IDS.map((id) => ({ card: getPortalCard(id), frameCss })));
   } catch (error) {
     // 카드가 사라지는 등 등록에 실패하면 기존 원본 화면을 유지한다.
     console.error('[bmgj] p-b-r01-r04 register failed', error);
