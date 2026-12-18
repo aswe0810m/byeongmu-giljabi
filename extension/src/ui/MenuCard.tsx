@@ -50,7 +50,7 @@ function NewTabMark() {
 // 3.4 메뉴 카드. 링크 1개면 카드 전체가 <a>, 2개 이상이면 <button aria-expanded> + 펼침 목록.
 export function MenuCard({ card, expanded, onToggle, tag }: MenuCardProps) {
   const Icon = ICONS[card.icon];
-  const className = `bmgj-card${card.tone === 'solid' ? ' bmgj-card--highlight' : ''}`;
+  const className = 'bmgj-card';
   const tile = (
     <span className={`bmgj-icon bmgj-icon--${card.tone}`} aria-hidden="true">
       <Icon size={20} strokeWidth={1.75} />

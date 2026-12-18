@@ -414,7 +414,6 @@ a { color: inherit; }
   cursor: pointer;
 }
 .bmgj-card:hover { border-color: var(--highlight-border); }
-.bmgj-card--highlight { background: var(--highlight-bg); border-color: var(--highlight-border); }
 .bmgj-icon {
   display: grid;
   place-items: center;
@@ -426,7 +425,6 @@ a { color: inherit; }
 .bmgj-icon--mint { background: var(--icon-mint-bg); color: var(--icon-mint-fg); }
 .bmgj-icon--blue { background: var(--icon-blue-bg); color: var(--icon-blue-fg); }
 .bmgj-icon--sand { background: var(--icon-sand-bg); color: var(--icon-sand-fg); }
-.bmgj-icon--solid { background: var(--brand-solid); color: var(--icon-solid-fg); }
 .bmgj-card-title {
   margin-top: 20px;
   font-size: 18px;
