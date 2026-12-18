@@ -6,7 +6,7 @@ export type IconKey =
   | 'megaphone' | 'calendar' | 'book-open' | 'shield-check' | 'clock'
   | 'file-text' | 'file-pen' | 'search' | 'map-pin' | 'circle-help' | 'headset' | 'store'
   | 'printer' | 'wallet' | 'bus' | 'chart' | 'file-x';
-export type IconTone = 'mint' | 'blue' | 'sand' | 'solid';
+export type IconTone = 'mint' | 'blue' | 'sand';
 
 export interface MenuLink { label: string; href: string; newTab: boolean; }
 
@@ -15,7 +15,7 @@ export interface HomeCard {
   title: string;
   description: string;
   icon: IconKey;
-  tone: IconTone; // 'solid' = 강조 카드(A-M06, B-M01)
+  tone: IconTone; // 지금은 모든 카드가 'blue'(사용자 결정 2026-12-18, implementation-decisions.md)
   links: MenuLink[]; // 1개면 단일 링크 카드, 2개 이상이면 묶음 카드
 }
 
@@ -42,7 +42,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-M01', title: '안내 및 신청(지원)',
     description: '현역병·모집병·입영일자 본인선택 신청 안내로 가요.',
-    icon: 'book-open', tone: 'sand',
+    icon: 'book-open', tone: 'blue',
     links: [{ label: '안내 및 신청(지원)', href: '/contents.do?mc=mma0003746', newTab: false }],
   },
   {
@@ -54,7 +54,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-M03', title: '군지원 서비스(민원/조회)',
     description: '민원포털에서 지원 결과 등을 조회해요.',
-    icon: 'search', tone: 'mint',
+    icon: 'search', tone: 'blue',
     links: [{ label: '군지원 서비스(민원/조회)', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22037', newTab: false }],
   },
   {
@@ -66,19 +66,19 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-M05', title: '안내 및 지원절차',
     description: '지원자격, 접수, 선발절차를 확인해요.',
-    icon: 'shield-check', tone: 'mint',
+    icon: 'shield-check', tone: 'blue',
     links: [{ label: '안내 및 지원절차', href: '/contents.do?mc=mma0000386', newTab: false }],
   },
   {
     id: 'A-M06', title: '모집 공지사항',
     description: '모집 관련 공지를 확인해요.',
-    icon: 'megaphone', tone: 'solid',
+    icon: 'megaphone', tone: 'blue',
     links: [{ label: '모집 공지사항', href: '/board/boardList.do?mc=usr0000127&gesipan_id=69', newTab: false }],
   },
   {
     id: 'A-M07', title: '병역판정검사',
     description: '검사 대상, 검사과정·지참물, 일자연기를 확인해요.',
-    icon: 'shield-check', tone: 'mint',
+    icon: 'shield-check', tone: 'blue',
     links: [{ label: '병역판정검사', href: '/contents.do?mc=usr0000167', newTab: false }],
   },
   {
@@ -96,7 +96,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-M10', title: '현역병 선발취소 및 입영일자 연기신청',
     description: '선발취소와 입영일자 연기 안내를 확인해요.',
-    icon: 'clock', tone: 'sand',
+    icon: 'clock', tone: 'blue',
     links: [{ label: '현역병 선발취소 및 입영일자 연기신청', href: '/contents.do?mc=usr0000295', newTab: false }],
   },
 
@@ -104,7 +104,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-R01', title: '병역이행일정안내',
     description: '입대일로 전역·예비군 일정까지 확인해요.',
-    icon: 'calendar', tone: 'mint',
+    icon: 'calendar', tone: 'blue',
     links: [{ label: '병역이행일정안내', href: '/contents.do?mc=usr0000042', newTab: false }],
   },
   {
@@ -116,19 +116,19 @@ const rawCards: HomeCard[] = [
   {
     id: 'A-R03', title: 'FAQ',
     description: '각 군 공통·군별 모집 FAQ를 봐요.',
-    icon: 'circle-help', tone: 'sand',
+    icon: 'circle-help', tone: 'blue',
     links: [{ label: 'FAQ', href: '/board/boardList.do?mc=mma0002306&gesipan_id=317', newTab: false }],
   },
   {
     id: 'A-R04', title: '고객센터안내',
     description: '상담 전화와 상담 채널을 확인해요.',
-    icon: 'headset', tone: 'mint',
+    icon: 'headset', tone: 'blue',
     links: [{ label: '고객센터안내', href: '/contents.do?mc=usr0000281', newTab: false }],
   },
   {
     id: 'A-R05', title: '입영시 유의사항',
     description: '입영 준비물과 유의사항을 확인해요.',
-    icon: 'book-open', tone: 'sand',
+    icon: 'book-open', tone: 'blue',
     links: [{ label: '입영시 유의사항', href: '/contents.do?mc=usr0000294', newTab: false }],
   },
 
@@ -136,7 +136,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'B-M01', title: '병적증명서 등 발급안내',
     description: '병적증명서 등의 발급 대상과 방법을 확인해요.',
-    icon: 'file-text', tone: 'solid',
+    icon: 'file-text', tone: 'blue',
     links: [{ label: '병적증명서 등 발급안내', href: '/contents.do?mc=usr0000146', newTab: false }],
   },
   {
@@ -148,19 +148,19 @@ const rawCards: HomeCard[] = [
   {
     id: 'B-M03', title: '예비군 FAQ',
     description: '예비군 편성·동원 관련 질문을 봐요.',
-    icon: 'circle-help', tone: 'sand',
+    icon: 'circle-help', tone: 'blue',
     links: [{ label: '예비군 FAQ', href: '/contents.do?mc=mma0003402', newTab: false }],
   },
   {
     id: 'B-M04', title: '예비군 홈페이지',
     description: '훈련 일정 확인과 신청은 예비군 홈페이지에서 해요.',
-    icon: 'book-open', tone: 'sand',
+    icon: 'book-open', tone: 'blue',
     links: [{ label: '예비군 홈페이지', href: 'https://www.yebigun1.mil.kr', newTab: true }],
   },
   {
     id: 'B-M05', title: '민원신청 / 민원처리결과조회',
     description: '민원을 신청하거나 처리 결과를 조회해요.',
-    icon: 'search', tone: 'mint',
+    icon: 'search', tone: 'blue',
     links: [{ label: '민원신청 / 민원처리결과조회', href: 'https://mwpt.mma.go.kr', newTab: true }],
   },
 
@@ -174,7 +174,7 @@ const rawCards: HomeCard[] = [
   {
     id: 'B-R02', title: '군번찾기 안내',
     description: '군번을 찾는 방법을 확인해요.',
-    icon: 'search', tone: 'mint',
+    icon: 'search', tone: 'blue',
     links: [{ label: '군번찾기 안내', href: '/contents.do?mc=mma0003365', newTab: false }],
   },
   {
@@ -186,13 +186,13 @@ const rawCards: HomeCard[] = [
   {
     id: 'B-R04', title: '고객센터안내',
     description: '상담 전화와 상담 채널을 확인해요.',
-    icon: 'headset', tone: 'mint',
+    icon: 'headset', tone: 'blue',
     links: [{ label: '고객센터안내', href: '/contents.do?mc=usr0000281', newTab: false }],
   },
   {
     id: 'B-R05', title: '나라사랑 가게',
     description: '동원훈련 이수자 할인 제도와 가게를 찾아봐요.',
-    icon: 'store', tone: 'sand',
+    icon: 'store', tone: 'blue',
     links: [{ label: '나라사랑 가게', href: '/contents.do?mc=mma0003356', newTab: false }],
   },
 ];
