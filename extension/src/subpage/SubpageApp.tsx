@@ -180,7 +180,7 @@ export function SubpageApp({ page, dom, hosts, mounts, initialPrefs, allMenu, no
             onShowOriginal={showOriginal}
             originalButtonRef={originalButtonRef}
           />
-          <CardBanner card={page.card} eyebrow={page.entry?.eyebrow ?? '병무청'} back={{ href: `${SITE_ORIGIN}/index.do`, label: '병무청 첫 화면' }} />
+          <CardBanner card={page.card} eyebrow="병무청" back={{ href: `${SITE_ORIGIN}/index.do`, label: '병무청 첫 화면' }} />
         </div>
       </div>
 

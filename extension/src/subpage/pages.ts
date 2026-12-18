@@ -14,14 +14,6 @@ export interface SubpageEntryBase {
   docCss?: string;
   /** 새 화면일 때 <html>에 붙일 속성(이 페이지만의 CSS가 고를 표식). 원래 화면으로 돌아가면 뗀다. */
   rootAttrs?: Record<string, string>;
-  /** 카드 배너 위의 작은 글(기본 '병무청'). 병무청 밖 사이트의 페이지면 그 사이트 이름. */
-  eyebrow?: string;
-}
-
-/** 병무청 밖 사이트의 페이지(예: 예비군 홈페이지 보류·해소 안내). 주소의 호스트와 경로로 찾는다. */
-export interface SitePageEntry extends SubpageEntryBase {
-  host: string;
-  path: string;
 }
 
 export interface SubpageEntry extends SubpageEntryBase {
@@ -42,18 +34,6 @@ export interface SubpageFamily extends SubpageEntryBase {
 
 const contentPages = new Map<string, SubpageEntry>();
 const families: SubpageFamily[] = [];
-const sitePages: SitePageEntry[] = [];
-
-/** 병무청 밖 사이트의 페이지를 등록한다. manifest의 content_scripts matches에도 그 주소가 있어야 실행된다. */
-export function registerSitePages(list: SitePageEntry[]): void {
-  for (const entry of list) {
-    if (sitePages.some((p) => p.host === entry.host && p.path === entry.path)) {
-      console.error('[bmgj] site page already registered', entry.host, entry.path);
-      continue;
-    }
-    sitePages.push(entry);
-  }
-}
 
 /** 탭 묶음을 등록한다. mc로 등록한 페이지가 먼저이고, 묶음은 등록한 순서대로 본다. */
 export function registerSubpageFamilies(list: SubpageFamily[]): void {
@@ -124,15 +104,6 @@ function isFirstPlainPage(params: URLSearchParams): boolean {
 
 /** 지금 주소가 등록된 하위 페이지면 그 종류를, 아니면 null. 카드를 찾지 못하면(카드 데이터 변경 등) null. */
 export function detectSubpage(): Subpage | null {
-  const sitePage = sitePages.find((p) => p.host === location.hostname && p.path === location.pathname);
-  if (sitePage) {
-    try {
-      return { kind: 'content', card: getCard(sitePage.cardId), entry: sitePage, board: null };
-    } catch (error) {
-      console.error('[bmgj] subpage card not found', error);
-      return null;
-    }
-  }
   if (location.hostname !== 'www.mma.go.kr') return null;
   const params = new URLSearchParams(location.search);
   const path = location.pathname;

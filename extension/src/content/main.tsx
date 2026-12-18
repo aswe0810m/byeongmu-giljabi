@@ -20,7 +20,6 @@ import { findPortalFrame, readPortalMenu, restoreFrame } from '../portal/portalD
 import { MyInfoWidget } from '../ui/MyInfoButton';
 import { startPortalLoginWatch } from '../my-info/portalLogin';
 import { startSubpage } from '../subpage/start';
-import { YEBIGUN_HOST } from '../subpage/subpageDom';
 import { registerAM01M05 } from '../a-m01-m05/register';
 import { registerAR05 } from '../a-r05/register';
 import { registerAR01R04 } from '../a-r01-r04/register';
@@ -140,15 +139,6 @@ async function startPortal(): Promise<void> {
 }
 
 async function start(): Promise<void> {
-  if (location.hostname === YEBIGUN_HOST) {
-    // 예비군 홈페이지(2026-12-18): 보류·해소 안내 페이지만 공통 틀로 보여 준다(b-r01-r05). 그 밖의 페이지(보류 신청 등
-    // 로그인 화면)는 그대로 두고 내 정보 버튼도 붙이지 않는다. manifest는 /dmobis/rfh/rrm/holdpsn/ 아래에서만 실행한다.
-    if (window.top !== window) return;
-    registerBR01R05();
-    ensurePortalFont(); // 병무청과 같은 글꼴(Pretendard GOV)을 이 사이트에서도 쓰도록 등록
-    await startSubpage();
-    return;
-  }
   if (location.hostname === 'mwpt.mma.go.kr') {
     // 내 정보(0.4.8): 통합지원서 화면은 포털 프레임 안에 열리므로 모든 프레임에서 인적사항 반영을 켠다.
     startProfileSync();
