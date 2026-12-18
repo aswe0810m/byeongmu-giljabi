@@ -104,3 +104,9 @@
 - 문제: "저장된 정보 삭제"는 인적사항 키 3개(`bmgj.personalProfile.v1`·`v2`, `bmgj.personalProfileSync.v1`)만 지운다. 지원 희망 분야(`bmgj.desiredRole.v1`)와 로그인 상태 기록(`bmgj.portalLogin.v1`)은 남는다. "이 브라우저에만 저장"이라는 안내와 맞추려면 한 번에 모두 지울 수 있어야 한다.
 - 위치: `extension/src/ui/MyInfoDialog.tsx`의 `removeProfile`
 - 고칠 방향: 내 정보에 "모두 지우기"를 하나 두고, 확장이 저장한 `bmgj.` 키를 모두 지운다.
+
+### 병무민원 세부 화면 공통 틀이 오류 안내 화면의 `돌아가기`를 꾸미지 않음
+- 발견: 2026-12-18, 김도형, P-B-R01~R04 작업(`feature/p-b-r01-r04-pages`)
+- 문제: 신청 대상이 아닐 때 원본이 보여 주는 안내 화면의 `돌아가기`는 `strong.button3 > a#errorBack`이다. 공통 틀은 `span.button`만 둥근 버튼으로 바꿔서, 이 링크만 작은 글자로 남는다. P-B-R01~R04는 그 기능 폴더의 `errorBack.css`로만 맞췄다.
+- 위치: `extension/src/portal/page/frame.css`의 `/* ── 버튼 … */` 규칙
+- 고칠 방향: 같은 버튼 규칙에 `strong.button3 > a`를 더한다. 그 뒤 `p-b-r01-r04/errorBack.css`는 지울 수 있다.
