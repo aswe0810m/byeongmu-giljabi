@@ -14,6 +14,7 @@ import { registerPARight } from '../portal/p-a-right/register';
 import { registerPAR01R03 } from '../portal/p-a-r01-r03/register';
 import { registerPAR04R07 } from '../portal/p-a-r04-r07/register';
 import { registerPAR08R11 } from '../portal/p-a-r08-r11/register';
+import { registerPBM01M04 } from '../portal/p-b-m01-m04/register';
 import { registerPBR01R04 } from '../portal/p-b-r01-r04/register';
 import { openProfileGuideAfterLogin, startProfileSync } from '../profile/profileSync';
 import { findPortalFrame, readPortalMenu, restoreFrame } from '../portal/portalDom';
@@ -106,6 +107,7 @@ async function startPortal(): Promise<void> {
   registerPAR01R03(); // 병무민원 세부 화면: 입영 준비 더보기 카드 3개(p-a-r01-r03)
   registerPAR04R07(); // 병무민원 세부 화면: 입영 준비 더보기 카드 4개(p-a-r04-r07)
   registerPAR08R11(); // 병무민원 세부 화면: 접수취소·육군 추가모집·서류제출·선발취소
+  registerPBM01M04(); // 병무민원 세부 화면: 전역·예비군 메인 카드 4개(p-b-m01-m04)
   registerPBR01R04(); // 병무민원 세부 화면: 전역·예비군 더보기 카드 4개(p-b-r01-r04)
   const frame = findPortalFrame();
   if (!frame) return; // 팝업 등 틀이 없는 포털 화면
