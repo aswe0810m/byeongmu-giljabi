@@ -21,7 +21,7 @@
 | 부분 | 파일 | 쓰는 곳 |
 |---|---|---|
 | 카드 배너 | `src/ui/CardBanner.tsx`, `src/ui/cardBanner.css` | 병무청 하위 페이지, 병무민원 세부 화면 |
-| 병무청 하위 페이지 공통 틀 | `src/subpage/` (등록부 `pages.ts`, 본문 다듬기 `content.css`) | A-M01~A-M10 |
+| 병무청 하위 페이지 공통 틀 | `src/subpage/` (등록부 `pages.ts`, 본문 다듬기 `content.css`) | A-M01~A-M10, B 더보기 카드(`b-r01-r05.md`) |
 | 병무민원 세부 화면 공통 틀 | `src/portal/page/` (등록부 `registry.ts`) | 병무민원 입영 준비 카드 12개 |
 
 ## 페이지 추가 방법
