@@ -17,6 +17,7 @@ import type { PanelCatalog } from '../ui/MenuPanel';
 import { MenuPanel } from '../ui/MenuPanel';
 import { MyInfoWidget } from '../ui/MyInfoButton';
 import { PortalSessionControls } from './PortalSessionControls';
+import { ORIGINAL_EXTRA, fitFrame } from './page/frame';
 import { PortalPageShell } from './page/PortalPageShell';
 import { hideFrame, isPortalMain, restoreFrame } from './portalDom';
 
@@ -89,6 +90,9 @@ export function PortalApp({ frame, initialPrefs, menu }: PortalAppProps) {
       window.scrollTo(0, 0);
     } else {
       restoreFrame();
+      // 프레임이 숨겨진 채 다른 화면(예: `로그인`을 눌러 연 로그인 화면)을 열면 원본 frameReLoad()가 높이를 0으로 재서
+      // 프레임이 100px로 남는다. 다시 보일 때 원본과 같은 방식으로 높이를 맞춘다.
+      fitFrame(frame, ORIGINAL_EXTRA);
     }
   }, [improved, frame]);
 
