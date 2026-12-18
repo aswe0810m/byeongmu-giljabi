@@ -6,6 +6,7 @@ import { ROOT_ID } from '../content/mount';
 import type { SubpageKind } from './pages';
 
 export const DOC_CLASS = 'bmgj-sub';
+export const YEBIGUN_HOST = 'www.yebigun1.mil.kr';
 const DOC_STYLE_ID = 'bmgj-sub-doc';
 
 export interface SubpageDom {
@@ -22,8 +23,31 @@ export interface SubpageDom {
   footer: HTMLElement | null;       // #krds-footer
 }
 
+/** 예비군 홈페이지(www.yebigun1.mil.kr) 안내 페이지의 틀. #header · #contents(#lnb 왼쪽 메뉴 + #content-wrap 본문) · #footer.
+ *  왼쪽 메뉴(#lnb)는 숨기지 않고, 페이지 CSS가 본문 위 탭 줄로 보여 준다(보류 신청 등으로 가는 길이 그것뿐이라서). */
+function findYebigunDom(): SubpageDom | null {
+  const header = document.getElementById('header');
+  const section = document.getElementById('contents');
+  const contents = document.getElementById('content-wrap');
+  if (!header || !section || !contents) return null;
+  return {
+    header,
+    headerInner: header,
+    section,
+    path: contents.querySelector<HTMLElement>(':scope > .location'),
+    side: null,
+    colgroup: contents,
+    subHead: contents.querySelector<HTMLElement>(':scope > section:first-of-type > .content-tit'),
+    tabs: null,
+    contents,
+    quickLinks: null,
+    footer: document.getElementById('footer'),
+  };
+}
+
 /** 원본 틀이 다르면(필수 요소가 없으면) null — 그때는 화면을 바꾸지 않는다. */
 export function findSubpageDom(): SubpageDom | null {
+  if (location.hostname === YEBIGUN_HOST) return findYebigunDom();
   const header = document.getElementById('krds-header');
   const section = document.getElementById('secrion');
   const side = document.getElementById('side');

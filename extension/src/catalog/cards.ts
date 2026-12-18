@@ -169,7 +169,8 @@ const rawCards: HomeCard[] = [
     id: 'B-R01', title: '예비군 보류(해소) 신청',
     description: '예비군 홈페이지에서 보류·해소를 신청해요.',
     icon: 'file-pen', tone: 'blue',
-    links: [{ label: '예비군 보류(해소) 신청', href: 'https://www.yebigun1.mil.kr', newTab: true }],
+    // 예비군 홈페이지 첫 화면 대신 보류·해소 안내(보류란?)로 바로 간다. 이 페이지는 확장이 새 화면으로 보여 준다(b-r01-r05).
+    links: [{ label: '예비군 보류(해소) 신청', href: 'https://www.yebigun1.mil.kr/dmobis/rfh/rrm/holdpsn/reservetraining.jsp', newTab: true }],
   },
   {
     id: 'B-R02', title: '군번찾기 안내',

@@ -9,7 +9,8 @@
     {
       "matches": [
         "https://www.mma.go.kr/*",
-        "https://mwpt.mma.go.kr/*"
+        "https://mwpt.mma.go.kr/*",
+        "https://www.yebigun1.mil.kr/dmobis/rfh/rrm/holdpsn/*"
       ],
       "css": [
         "preload.css"
@@ -20,7 +21,8 @@
     {
       "matches": [
         "https://www.mma.go.kr/*",
-        "https://mwpt.mma.go.kr/*"
+        "https://mwpt.mma.go.kr/*",
+        "https://www.yebigun1.mil.kr/dmobis/rfh/rrm/holdpsn/*"
       ],
       "js": [
         "content.js"
@@ -35,7 +37,8 @@
         "fonts/PretendardGOV-Medium.subset.woff2"
       ],
       "matches": [
-        "https://mwpt.mma.go.kr/*"
+        "https://mwpt.mma.go.kr/*",
+        "https://www.yebigun1.mil.kr/*"
       ]
     }
   ]
