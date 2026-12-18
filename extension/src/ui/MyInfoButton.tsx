@@ -21,8 +21,9 @@ function writeOpen(open: boolean): void {
   try {
     if (open) sessionStorage.setItem(OPEN_KEY, '1');
     else sessionStorage.removeItem(OPEN_KEY);
-  } catch {
-    /* 무시 */
+  } catch (error) {
+    // 열림 상태를 기억하지 못해도 창은 그대로 동작한다.
+    console.warn('[bmgj] my-info open state not saved', error);
   }
 }
 

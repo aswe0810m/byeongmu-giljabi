@@ -26,7 +26,8 @@ export const detailKey = (row: Pick<NoticeRow, 'boardId' | 'postNo'>) => `${row.
 async function storageGet<T>(key: string): Promise<T | null> {
   try {
     return ((await chrome.storage.local.get(key))[key] as T | undefined) ?? null;
-  } catch {
+  } catch (error) {
+    console.warn('[bmgj] notice storage read failed', key, error);
     return null;
   }
 }
@@ -34,7 +35,10 @@ async function storageGet<T>(key: string): Promise<T | null> {
 async function storageSet(key: string, value: unknown): Promise<void> {
   try {
     await chrome.storage.local.set({ [key]: value });
-  } catch { /* 저장 실패해도 화면에는 영향 없음 */ }
+  } catch (error) {
+    // 저장 실패해도 화면에는 영향 없음(다음에 다시 받아 온다). 원인은 콘솔에 남긴다.
+    console.warn('[bmgj] notice storage write failed', key, error);
+  }
 }
 
 async function fetchDoc(url: string): Promise<Document> {
@@ -178,7 +182,10 @@ export async function loadDetails(
       const stored: StoredDetail = { ...detail, checkedAt: Date.now() };
       next[detailKey(row)] = stored;
       onDetail(detailKey(row), stored);
-    } catch { /* 글 하나 실패는 건너뜀(목록 제목을 그대로 보여 줌) */ }
+    } catch (error) {
+      // 글 하나 실패는 건너뜀(목록 제목을 그대로 보여 줌).
+      console.warn('[bmgj] notice detail fetch failed', row.boardId, row.postNo, error);
+    }
   });
   // 오래된 것부터 지워 개수를 제한한다.
   const entries = Object.entries(next).sort((a, b) => b[1].checkedAt - a[1].checkedAt).slice(0, DETAILS_MAX);

@@ -34,7 +34,10 @@ export function openProfileGuideAfterLogin(frame: HTMLIFrameElement): void {
     } else {
       expiresAt = Number(sessionStorage.getItem(PENDING_LOGIN_KEY));
     }
-  } catch { /* 저장소를 사용할 수 없으면 현재 문서에서만 인증 완료를 기다린다. */ }
+  } catch (error) {
+    // 저장소를 사용할 수 없으면 현재 문서에서만 인증 완료를 기다린다.
+    console.warn('[bmgj] pending login storage unavailable', error);
+  }
 
   if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return;
 
@@ -44,7 +47,11 @@ export function openProfileGuideAfterLogin(frame: HTMLIFrameElement): void {
 
     window.clearInterval(timer);
     frame.removeEventListener('load', check);
-    try { sessionStorage.removeItem(PENDING_LOGIN_KEY); } catch { /* 무시 */ }
+    try {
+      sessionStorage.removeItem(PENDING_LOGIN_KEY);
+    } catch (error) {
+      console.warn('[bmgj] pending login storage unavailable', error);
+    }
 
     if (!expired && url.searchParams.get('menuNo') !== APPLICATION_MENU) {
       location.assign(portalMenuUrl(APPLICATION_MENU));
