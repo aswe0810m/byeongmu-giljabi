@@ -24,14 +24,41 @@ function NewTab({ show }: { show: boolean }) {
   );
 }
 
+/** el이 세로로 스크롤되는 요소이고 deltaY 방향으로 더 움직일 수 있으면 true */
+function canScrollY(el: HTMLElement, deltaY: number): boolean {
+  const { overflowY } = getComputedStyle(el);
+  if (overflowY !== 'auto' && overflowY !== 'scroll') return false;
+  if (el.scrollHeight <= el.clientHeight + 1) return false;
+  return deltaY < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+}
+
+/**
+ * 전체 메뉴가 열린 동안 휠이 뒤 화면을 스크롤하지 않게 한다(사용자 결정 2026-12-19).
+ * 창 바깥에서 굴리거나, 창 안 목록이 끝까지 내려가 더 움직일 수 없으면 기본 동작(뒤 화면 스크롤)을 막는다.
+ * 원본 페이지의 overflow는 건드리지 않는다.
+ */
+function stopBackgroundWheel(overlay: HTMLElement) {
+  const onWheel = (event: WheelEvent) => {
+    if (event.deltaY === 0) return;
+    for (let el = event.target as HTMLElement | null; el && el !== overlay; el = el.parentElement) {
+      if (canScrollY(el, event.deltaY)) return;
+    }
+    event.preventDefault();
+  };
+  overlay.addEventListener('wheel', onWheel, { passive: false });
+  return () => overlay.removeEventListener('wheel', onWheel);
+}
+
 // 새 전체 메뉴 창(사용자 결정 2026-11-05). 원본 전체 메뉴를 새 디자인으로 보여주고, 창 안에서 모든 메뉴를 검색한다.
 export function AllMenuDialog({ menu, onClose }: AllMenuDialogProps) {
+  const overlayRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [activeId, setActiveId] = useState(menu[0]?.id ?? '');
   const [announcement, setAnnouncement] = useState('');
   useModal(dialogRef, onClose, inputRef);
+  useEffect(() => (overlayRef.current ? stopBackgroundWheel(overlayRef.current) : undefined), []);
 
   const searching = normalizeText(query) !== '';
   const hits = useMemo(() => searchAllMenu(menu, query), [menu, query]);
@@ -46,6 +73,7 @@ export function AllMenuDialog({ menu, onClose }: AllMenuDialogProps) {
 
   return (
     <div
+      ref={overlayRef}
       className="bmgj-overlay"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
