@@ -16,9 +16,10 @@ import { registerPAR04R07 } from '../portal/p-a-r04-r07/register';
 import { registerPAR08R11 } from '../portal/p-a-r08-r11/register';
 import { registerPBM01M04 } from '../portal/p-b-m01-m04/register';
 import { registerPBR01R04 } from '../portal/p-b-r01-r04/register';
-import { openProfileGuideAfterLogin, startProfileSync } from '../profile/profileSync';
+import { startProfileSync } from '../profile/profileSync';
 import { findPortalFrame, readPortalMenu, restoreFrame } from '../portal/portalDom';
 import { MyInfoWidget } from '../ui/MyInfoButton';
+import { startLoginReturn } from '../my-info/loginReturn';
 import { startPortalLoginWatch } from '../my-info/portalLogin';
 import { startSubpage } from '../subpage/start';
 import { registerAM01M05 } from '../a-m01-m05/register';
@@ -112,7 +113,7 @@ async function startPortal(): Promise<void> {
   registerPBR01R04(); // 병무민원 세부 화면: 전역·예비군 더보기 카드 4개(p-b-r01-r04)
   const frame = findPortalFrame();
   if (!frame) return; // 팝업 등 틀이 없는 포털 화면
-  openProfileGuideAfterLogin(frame);
+  startLoginReturn(frame); // 내 정보: 로그인 버튼으로 왔으면 로그인 화면을 열고, 로그인 뒤 원래 화면으로
   startPortalLoginWatch(frame); // 내 정보: 로그인 남은 시간
 
   const check = validateCatalog(portalCards, portalLayouts, PORTAL_EXPECTED_COUNTS);

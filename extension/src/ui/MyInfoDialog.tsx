@@ -7,7 +7,6 @@ import { ChevronDown } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { GroupId } from '../catalog/cards';
 import { GROUP_LABELS } from '../catalog/cards';
-import { PORTAL_HOME } from '../catalog/portalCards';
 import type { Profile, Target } from '../profile/profile';
 import {
   PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_KEY, TARGET_KEY,
@@ -19,6 +18,7 @@ import {
   recruitBadge, recruitDateText, recruitMonthLabel, refreshRecruit,
 } from '../profile/recruit';
 import { LoginBox } from '../my-info/LoginBox';
+import { MY_INFO_LOGIN_URL } from '../my-info/loginReturn';
 import { targetSchedules } from '../my-info/match';
 import myInfoCss from '../my-info/myInfo.css?inline';
 import { ProfileFormFields, ProfileValues } from '../my-info/ProfileForm';
@@ -27,8 +27,8 @@ import type { Prefs } from '../storage/prefs';
 import { clearPrefs, loadPrefs, saveGroup, saveViewMode, subscribePrefs } from '../storage/prefs';
 
 const GROUPS: GroupId[] = ['A', 'B'];
-// 병무민원 첫 화면(사용자 결정 2026-12-12). 예전에는 로그인 뒤 통합지원서 작성 안내로 바로 보냈다(PROFILE_SYNC_HASH).
-const PORTAL_CONNECT_URL = PORTAL_HOME;
+// 병무민원 로그인 화면을 열고, 로그인 뒤 원래 보던 화면으로 돌아온다(사용자 결정 2026-12-19, my-info/loginReturn.ts).
+const PORTAL_CONNECT_URL = MY_INFO_LOGIN_URL;
 
 interface MyInfoPanelProps {
   id: string;
