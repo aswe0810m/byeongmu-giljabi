@@ -18,6 +18,7 @@ import {
   RECRUIT_INDEX_URL, RECRUIT_KEY, RECRUIT_MAX_AGE, RECRUIT_REFRESH_MS,
   recruitBadge, recruitDateText, recruitMonthLabel, refreshRecruit,
 } from '../profile/recruit';
+import { ApplicationImport } from '../my-info/ApplicationImport';
 import { LoginBox } from '../my-info/LoginBox';
 import { targetSchedules } from '../my-info/match';
 import myInfoCss from '../my-info/myInfo.css?inline';
@@ -222,6 +223,22 @@ export function MyInfoPanel({ id, focusOnOpen, isMainPage, onClose }: MyInfoPane
     } finally { if (alive.current) setBusy(false); }
   };
 
+  /** 통합지원서에서 불러오기가 끝나면(사용자 결정 2026-12-19) 저장된 값을 다시 읽어 보여 준다. 입력 중이던 값보다 불러온 값이 우선. */
+  const afterImport = async (message: string, ok: boolean) => {
+    if (ok) {
+      try {
+        const data = await chrome.storage.local.get([PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_KEY]);
+        if (!alive.current) return;
+        dirty.current = false;
+        const next = profileFromStorage(data);
+        setProfile(next);
+        setEditing(!profileHasValue(next));
+        setSyncedAt((data[PROFILE_SYNC_KEY] as { updatedAt?: string } | undefined)?.updatedAt ?? null);
+      } catch { /* 저장소 변경 알림으로도 다시 그려짐 */ }
+    }
+    if (alive.current) setNotice(message);
+  };
+
   const changeGroup = async (group: GroupId) => {
     if (!prefs) return;
     setPrefs({ ...prefs, group });
@@ -412,6 +429,7 @@ export function MyInfoPanel({ id, focusOnOpen, isMainPage, onClose }: MyInfoPane
                   <h3>인적사항 입력</h3>
                   <span>브라우저에만 저장</span>
                 </div>
+                <ApplicationImport onDone={afterImport} />
                 <ProfileFormFields profile={profile} busy={busy} onChange={(next) => { dirty.current = true; setProfile(next); }} />
                 <div className="bmgj-profile-form-buttons">
                   <button type="submit" className="bmgj-profile-primary" disabled={busy}>
@@ -436,6 +454,7 @@ export function MyInfoPanel({ id, focusOnOpen, isMainPage, onClose }: MyInfoPane
                     수정하기
                   </button>
                 </div>
+                <ApplicationImport onDone={afterImport} />
                 <ProfileValues profile={profile} />
                 <button
                   type="button" className="bmgj-profile-secondary bmgj-profile-delete"
