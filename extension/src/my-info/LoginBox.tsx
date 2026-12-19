@@ -67,7 +67,7 @@ export function LoginBox({ connectUrl, syncedAt }: LoginBoxProps) {
     <div className="bmgj-profile-login">
       <div>
         <strong>병무청 공식 로그인</strong>
-        <p>병무민원 첫 화면으로 이동해요. 본인인증 뒤 통합지원서 작성 화면에서는 지원서 위쪽의 ‘내 정보로 채우기’·‘내 정보에 가져오기’ 버튼을 쓸 수 있어요.</p>
+        <p>병무민원 첫 화면으로 이동해요. 본인인증 뒤 통합지원서 작성 화면에서는 지원서 위쪽의 ‘내 정보로 채우기’를, 내 정보 창에서는 ‘통합지원서에서 불러오기’를 쓸 수 있어요.</p>
       </div>
       {/* 같은 탭에서 연다(병무청 ↔ 병무민원 같은 탭 이동, 사용자 결정 2026-12-12) */}
       <a href={connectUrl} className="bmgj-profile-login-button">

@@ -1,12 +1,14 @@
 // 병무민원 통합지원서 ↔ 내 정보 연결(사용자 결정 2026-11-26).
-// - 예전처럼 화면을 열자마자 자동으로 읽지 않는다. 통합지원서 화면의 버튼 두 개로만 움직인다.
-//   · '내 정보로 채우기': 내 정보에 저장한 값을 지원서 입력칸에 넣는다(값이 있어도 덮어씀). 제출·다음 단계는 누르지 않는다.
-//   · '내 정보에 가져오기': 지원서에 보이는 값을 내 정보에 저장한다.
+// - 통합지원서 화면 위쪽 박스의 '내 정보로 채우기': 내 정보에 저장한 값을 지원서 입력칸에 넣는다(값이 있어도 덮어씀).
+//   제출·다음 단계는 누르지 않는다.
+// - 지원서 → 내 정보는 내 정보 창의 '통합지원서에서 불러오기' 하나로만 한다(사용자 결정 2026-12-19). 그 버튼이 남긴 요청이
+//   있을 때만 기본정보 화면이 열리면 한 번 읽어 내 정보에 저장한다. 요청 없이 화면을 열자마자 읽지는 않는다.
+//   (예전 지원서 위쪽의 '내 정보에 가져오기' 버튼은 같은 일을 하는 버튼이 두 개라 없앰)
 // - 학교명·전공학과·자격/면허 명칭은 원본 검색 팝업이 숨은 코드값을 같이 넣는 읽기 전용 칸이라 채우지 않는다(가져오기만).
 // - 로그인 자격 증명·쿠키·세션 토큰·비밀번호·인증번호·주민등록번호·계좌·주소는 읽거나 저장하지 않는다.
 // - 성명·생년월일은 저장하지 않고, 다른 사람이 같은 브라우저로 로그인했는지 가리는 데만 해시로 쓴다.
 import { portalMenuUrl } from '../catalog/portalCards';
-import { IMPORT_FRAME_PREFIX, IMPORT_RESULT_KEY, IMPORT_TIMEOUT_MS, type ImportResult } from '../my-info/importFromApplication';
+import { IMPORT_PENDING_KEY, IMPORT_RESULT_KEY, pendingIsFresh, type ImportResult } from '../my-info/importFromApplication';
 import { LEVEL_SPECS, SCHOOL_LEVELS, levelSpec, matchOffice } from '../my-info/options';
 import { readSession } from '../portal/portalDom';
 import type { Education, License, Profile } from './profile';
@@ -302,7 +304,7 @@ async function pullIntoMyInfo(): Promise<string> {
     `학력 ${pulled.education.length}줄`,
     `자격/면허 ${pulled.licenses.length}개`,
   ];
-  return `내 정보에 가져왔어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
+  return `내 정보에 불러왔어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
 }
 
 // ── 채우기: 내 정보 → 지원서
@@ -465,10 +467,9 @@ function mountTools(): boolean {
   shadow.innerHTML = `<style>${TOOL_CSS}</style>
 <section class="box" aria-label="병무길잡이 내 정보 연결">
   <p class="title">병무길잡이 · 내 정보 연결</p>
-  <p class="help">채우기: 내 정보에 저장한 연락처·응시지역·학력(학년·졸업구분 등)·자격/면허 취득시기를 이 지원서에 넣어요. 이미 적힌 값도 바뀌고, 저장·제출은 직접 해야 해요.<br>가져오기: 이 지원서에 적힌 연락처·학력·자격/면허를 내 정보에 저장해요.</p>
+  <p class="help">내 정보에 저장한 연락처·응시지역·학력(학년·졸업구분 등)·자격/면허 취득시기를 이 지원서에 넣어요. 이미 적힌 값도 바뀌고, 저장·제출은 직접 해야 해요.<br>이 지원서 내용을 내 정보에 저장하려면 내 정보 창의 ‘통합지원서에서 불러오기’를 눌러요.</p>
   <div class="buttons">
     <button type="button" class="fill">내 정보로 채우기</button>
-    <button type="button" class="pull">내 정보에 가져오기</button>
   </div>
   <div class="confirm" hidden>
     <p class="question"></p>
@@ -483,7 +484,7 @@ function mountTools(): boolean {
   const actions = shadow.querySelector<HTMLElement>('.buttons')!;
   const confirmBox = shadow.querySelector<HTMLElement>('.confirm')!;
   const question = shadow.querySelector<HTMLElement>('.question')!;
-  const [fillButton, pullButton] = [...actions.querySelectorAll<HTMLButtonElement>('button')];
+  const [fillButton] = [...actions.querySelectorAll<HTMLButtonElement>('button')];
   const [yesButton, noButton] = [...confirmBox.querySelectorAll<HTMLButtonElement>('button')];
   let pendingTask: (() => Promise<string>) | null = null;
   let lastButton: HTMLButtonElement = fillButton;
@@ -523,22 +524,18 @@ function mountTools(): boolean {
   });
   noButton.addEventListener('click', closeAsk);
   fillButton.addEventListener('click', () => ask(fillFromMyInfo, '내 정보에 저장한 값으로 이 지원서의 입력칸을 바꿀까요? 이미 적힌 값도 바뀌어요.', fillButton));
-  pullButton.addEventListener('click', () => ask(pullIntoMyInfo, '이 지원서의 연락처·학력·자격/면허를 내 정보에 저장할까요? 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.', pullButton));
   table.parentElement.insertBefore(host, table);
+  void importIfRequested(status);
   return true;
 }
 
 // ── 내 정보 창의 '통합지원서에서 불러오기'(사용자 결정 2026-12-19, src/my-info/importFromApplication.ts)
+// 그 버튼이 남긴 요청이 있으면 안내 화면의 '예'를 한 번 눌러 기본정보 화면으로 가고,
+// 인적사항 표가 다 그려진 뒤 한 번 읽어 내 정보에 저장한다.
 
 /** 통합지원서 메뉴(22041)가 먼저 여는 안내 화면. '예'를 눌러야 기본정보 화면으로 간다. */
 const INTRO_PATH = '/caisBMHS/dmem/dmem/mwgr/gjwn/moveHwaMyeon_ID.do';
-/** 숨은 프레임에서 원본 알림창 대신 마지막 알림 문구를 적어 두는 속성 */
-const ALERT_ATTR = 'data-bmgj-my-info-import-alert';
-/** 알림창 막기가 페이지 쪽에서 실제로 실행됐다는 표시 */
-const MUTED_ATTR = 'data-bmgj-my-info-import-muted';
-/** '예'를 누른 뒤 이 시간 안에 기본정보 화면으로 넘어가지 않으면 그만둔다(접속 대기열을 생각해 넉넉히). */
-const INTRO_WAIT_MS = 30000;
-/** 안내 화면이 열린 뒤 이만큼 기다렸다가 '예'를 누른다. 열리자마자 누르면 원본의 자격 확인 요청이 '오류가 발생했습니다'로 끝났다. */
+/** 안내 화면이 열린 뒤 이만큼 기다렸다가 '예'를 누른다(열리자마자 누르면 원본 자격 확인이 '오류가 발생했습니다'로 끝났음). */
 const INTRO_SETTLE_MS = 3000;
 
 /** 안내 화면의 '예'(원본 onclick: taste_yn을 'N'으로 두고 f_check). '통합지원서 작성 체험하기'(Y)는 고르지 않는다. */
@@ -549,77 +546,65 @@ function introYesButton(): HTMLElement | null {
   }) ?? null;
 }
 
-/**
- * 숨은 프레임 안에서만 원본 알림창(alert·confirm)이 화면에 뜨지 않게 하고 문구만 적어 둔다.
- * '예'를 누르면 원본이 늘 육군 모집 안내 알림을 띄우는데, 보이지 않는 프레임이라 사용자는 무슨 알림인지 알 수 없기 때문.
- * confirm은 모두 '취소'로 답한다(모르는 단계로 넘어가지 않게).
- * 페이지 쪽 함수를 바꿔야 하는데 콘텐츠 스크립트가 넣은 inline <script>는 확장 CSP에 막히므로,
- * 원본 버튼과 같은 onclick 속성을 가진 임시 요소를 눌러 페이지 쪽에서 실행되게 한다.
- */
-/** 알림창을 막았으면 true. 막지 못했으면 '예'를 누르지 않는다(보이지 않는 프레임의 알림창이 탭을 멈추지 않게). */
-function muteDialogs(): boolean {
-  const runner = document.createElement('span');
-  runner.hidden = true;
-  runner.setAttribute('onclick', `var log = function (m) { document.documentElement.setAttribute('${ALERT_ATTR}', String(m).slice(0, 200)); };
-window.alert = log; window.confirm = function (m) { log(m); return false; };
-document.documentElement.setAttribute('${MUTED_ATTR}', '');`);
-  document.documentElement.append(runner);
-  runner.click();
-  runner.remove();
-  return document.documentElement.hasAttribute(MUTED_ATTR);
+/** 불러오기 요청이 있으면 안내 화면의 '예'를 한 번만 누른다(원본 자격 확인·접속 대기열·알림은 그대로 거침). */
+async function passIntroIfRequested(): Promise<void> {
+  const data = await chrome.storage.local.get(IMPORT_PENDING_KEY);
+  const pending = data[IMPORT_PENDING_KEY] as { at?: number; introPressed?: boolean } | undefined;
+  if (!pendingIsFresh(pending) || pending?.introPressed) return;
+  const startedAt = Date.now();
+  const timer = window.setInterval(() => {
+    if (Date.now() - startedAt > 30000) { window.clearInterval(timer); return; }
+    if (document.readyState !== 'complete' || Date.now() - startedAt < INTRO_SETTLE_MS) return;
+    const yes = introYesButton();
+    if (!yes) return;
+    window.clearInterval(timer);
+    // 다시 안내 화면으로 돌아와도 또 누르지 않게 먼저 적어 둔다.
+    void chrome.storage.local.set({ [IMPORT_PENDING_KEY]: { ...pending, introPressed: true } })
+      .catch(() => undefined)
+      .then(() => yes.click());
+  }, 500);
 }
 
-function runHiddenImport(id: string): void {
-  const deadline = Date.now() + IMPORT_TIMEOUT_MS;
-  let running = false;
-  let pressedAt = 0;
-  const startedAt = Date.now();
-  const report = (result: ImportResult) => {
-    window.clearInterval(timer);
-    chrome.storage.local.set({ [IMPORT_RESULT_KEY]: result }).catch(() => { /* 내 정보 창이 시간 초과로 알려 줌 */ });
-  };
-  const check = async () => {
-    if (running) return;
-    if (Date.now() > deadline) { window.clearInterval(timer); return; }
-    if (location.pathname === INTRO_PATH) {
-      // 사용자가 지원서를 열 때와 같이 '예'를 누른다. 원본의 자격 확인과 접속 대기열(NetFunnel)은 그대로 거친다.
-      if (!pressedAt) {
-        if (document.readyState !== 'complete' || Date.now() - startedAt < INTRO_SETTLE_MS) return;
-        const yes = introYesButton();
-        if (!yes) return;
-        if (!muteDialogs()) {
-          report({ id, ok: false, message: '통합지원서 안내 화면을 넘기지 못해 불러오지 못했어요. 지원서 위쪽의 ‘내 정보에 가져오기’ 버튼으로 가져와 주세요.' });
-          return;
-        }
-        pressedAt = Date.now();
-        yes.click();
-      } else if (Date.now() - pressedAt > INTRO_WAIT_MS) {
-        const said = (document.documentElement.getAttribute(ALERT_ATTR) ?? '').replace(/\s+/g, ' ').trim();
-        // 육군 모집 안내는 늘 뜨는 알림이라 빼고, 그 밖의 원본 안내(접수 불가 사유 등)만 알려 준다.
-        const reason = said && !said.includes('육군 모집') ? ` 병무민원 안내: ${said}` : '';
-        report({ id, ok: false, message: `통합지원서 기본정보 화면이 열리지 않아 불러오지 못했어요.${reason}` });
-      }
-      return;
+/** 표가 다 그려지기를(성명·생년월일이 읽히기를) 이 시간까지 기다린다. */
+const IMPORT_FORM_WAIT_MS = 20000;
+let importing = false;
+
+async function importIfRequested(status: HTMLElement): Promise<void> {
+  if (importing) return;
+  const data = await chrome.storage.local.get(IMPORT_PENDING_KEY);
+  if (data[IMPORT_PENDING_KEY] === undefined) return;
+  // 요청은 한 번만 쓴다(오래된 요청도 지운다).
+  await chrome.storage.local.remove(IMPORT_PENDING_KEY);
+  if (!pendingIsFresh(data[IMPORT_PENDING_KEY])) return;
+  importing = true;
+  status.textContent = '내 정보 창에서 누른 ‘통합지원서에서 불러오기’: 지원서 내용을 읽는 중…';
+  let result: ImportResult;
+  try {
+    const deadline = Date.now() + IMPORT_FORM_WAIT_MS;
+    let owner: string | null = null;
+    while (Date.now() < deadline) {
+      const cells = personalCells();
+      if (cells.has('fullName') && cells.has('birthDate')) owner = await formOwner(cells);
+      if (owner) break;
+      await new Promise((resolve) => window.setTimeout(resolve, 500));
     }
-    const cells = personalCells();
-    if (!cells.has('fullName') || !cells.has('birthDate') || !(await formOwner(cells))) return;
-    running = true;
-    try {
-      report({ id, ok: true, message: await pullIntoMyInfo() });
-    } catch {
-      // 개인 정보와 오류 상세는 남기지 않는다.
-      report({ id, ok: false, message: '통합지원서를 읽는 중에 문제가 생겼어요. 병무민원 화면을 새로고침한 뒤 다시 시도해 주세요.' });
-    }
-  };
-  const timer = window.setInterval(() => { void check(); }, 500);
-  void check();
+    result = owner
+      ? { ok: true, message: await pullIntoMyInfo(), at: Date.now() }
+      : { ok: false, message: '인적사항 표에서 성명·생년월일을 찾지 못해 불러오지 못했어요. 기본정보 화면에서 내 정보 창의 ‘통합지원서에서 불러오기’를 다시 눌러 주세요.', at: Date.now() };
+  } catch {
+    // 개인 정보와 오류 상세는 남기지 않는다.
+    result = { ok: false, message: '통합지원서를 읽는 중에 문제가 생겼어요. 화면을 새로고침한 뒤 내 정보 창에서 다시 불러와 주세요.', at: Date.now() };
+  } finally {
+    importing = false;
+  }
+  status.textContent = result.message;
+  await chrome.storage.local.set({ [IMPORT_RESULT_KEY]: result }).catch(() => { /* 박스에 보였음 */ });
 }
 
 /** 병무민원 통합지원서 작성 화면이 열린 프레임에서 실행한다. */
 export function startProfileSync(): void {
-  if (window.name.startsWith(IMPORT_FRAME_PREFIX)) {
-    // 내 정보 창이 연 숨은 프레임: 연결 박스는 붙이지 않고 읽기만 한다.
-    runHiddenImport(window.name.slice(IMPORT_FRAME_PREFIX.length));
+  if (location.pathname === INTRO_PATH) {
+    void passIntroIfRequested().catch(() => { /* 사용자가 직접 '예'를 누름 */ });
     return;
   }
   if (location.pathname !== APPLICATION_PATH) return;

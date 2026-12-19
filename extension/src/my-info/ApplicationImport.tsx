@@ -1,15 +1,14 @@
 // 내 정보 — 인적사항 칸의 '통합지원서에서 불러오기' 버튼(사용자 결정 2026-12-19).
-// 병무민원에 로그인돼 있을 때만 쓸 수 있다. 로그인 전에는 버튼을 흐리게 두고, 마우스를 올리거나 키보드로 가면 이유를 보여 준다.
-// 누르면 한 번 더 묻고(내 정보의 학력·자격/면허가 지원서 내용으로 바뀌므로), '불러오기'를 눌러야 움직인다.
+// 로그인 전에도 누를 수 있다. 누르면 한 번 더 묻고(내 정보의 학력·자격/면허가 지원서 내용으로 바뀌므로), '불러오기'를 눌러야 움직인다.
+// 움직이면 이 탭이 병무민원으로 옮겨 가 로그인(전이면) → 통합지원서 → 기본정보 화면에서 자동으로 불러온다(importFromApplication.ts).
+// 지원서→내 정보는 이 버튼 하나로만 한다(지원서 위쪽의 '내 정보에 가져오기'는 없앰, 사용자 결정 2026-12-19).
 import { useEffect, useState } from 'react';
-import { importFromApplication } from './importFromApplication';
+import { startImportFromApplication, takeImportResult } from './importFromApplication';
 import type { PortalLogin } from './portalLogin';
 import { PORTAL_LOGIN_KEY, cleanPortalLogin, loginRemainingMs } from './portalLogin';
 
-const TIP_ID = 'bmgj-my-info-import-tip';
-
 interface ApplicationImportProps {
-  /** 불러오기가 끝나면(성공·실패 모두) 결과 문구와 함께 부른다. */
+  /** 불러오기 결과(성공·실패)나 이동 실패를 문구와 함께 알린다. */
   onDone: (message: string, ok: boolean) => void;
 }
 
@@ -37,45 +36,43 @@ export function ApplicationImport({ onDone }: ApplicationImportProps) {
     };
   }, []);
 
+  // 통합지원서로 옮겨 가 불러온 결과가 남아 있으면 내 정보 창을 열 때 한 번 보여 준다.
+  useEffect(() => {
+    takeImportResult()
+      .then((result) => { if (result) onDone(result.message, result.ok); })
+      .catch(() => { /* 결과 문구는 지원서 위쪽 박스에도 보였음 */ });
+  }, []);
+
   const loggedIn = loginRemainingMs(login, now) !== null;
-  useEffect(() => { if (!loggedIn) setAsking(false); }, [loggedIn]);
 
   const run = async () => {
     setAsking(false);
     setRunning(true);
     try {
-      const result = await importFromApplication();
-      onDone(result.message, result.ok);
+      await startImportFromApplication(); // 이 탭이 통합지원서로 옮겨 간다
     } catch {
-      onDone('통합지원서를 읽지 못했어요. 잠시 뒤 다시 시도해 주세요.', false);
-    } finally {
       setRunning(false);
+      onDone('통합지원서로 가지 못했어요. 잠시 뒤 다시 시도해 주세요.', false);
     }
   };
 
-  const blocked = !loggedIn || running;
+  const blocked = running;
   return (
     <div className="bmgj-my-info-import">
       <div className="bmgj-my-info-import-wrap">
-        {/* disabled 대신 aria-disabled: 로그인 전에도 키보드로 가서 이유를 읽을 수 있게 */}
+        {/* 이동하는 중에는 다시 누르지 않게 */}
         <button
           type="button"
           className="bmgj-profile-secondary bmgj-my-info-import-button"
           aria-disabled={blocked}
-          aria-describedby={loggedIn ? undefined : TIP_ID}
           onClick={() => { if (!blocked) setAsking(!asking); }}
         >
-          {running ? '통합지원서 읽는 중…' : '통합지원서에서 불러오기'}
+          {running ? '통합지원서로 가는 중…' : '통합지원서에서 불러오기'}
         </button>
-        {!loggedIn && (
-          <span id={TIP_ID} role="tooltip" className="bmgj-my-info-import-tip">
-            병무민원에 로그인해야 쓸 수 있어요
-          </span>
-        )}
       </div>
       {asking && (
         <div className="bmgj-profile-confirm">
-          <p>통합지원서에 적힌 연락처·학력·자격/면허를 내 정보로 불러올까요? 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.</p>
+          <p>통합지원서 화면으로 이동해서 지원서에 적힌 연락처·학력·자격/면허를 내 정보로 불러와요. 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.{loggedIn ? '' : ' 먼저 병무민원 로그인 화면으로 가요. 로그인하면 바로 불러와요.'}</p>
           <div>
             <button type="button" onClick={run}>불러오기</button>
             <button type="button" onClick={() => setAsking(false)}>취소</button>
