@@ -15,7 +15,7 @@
   margin-bottom: 10px;
   font-size: 15px;
   font-weight: 750;
-  color: #203d33;
+  color: #1e3a3f;
 }
 .bmgj-pick-num {
   display: inline-flex;
@@ -24,7 +24,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #286c50;
+  background: #236471;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -39,10 +39,10 @@
 .bmgj-pick-option {
   min-height: 46px;
   padding: 8px 6px;
-  border: 1px solid #cfe1d5;
+  border: 1px solid #cedfe2;
   border-radius: 13px;
   background: #fff;
-  color: #2a4d3e;
+  color: #274950;
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -51,12 +51,12 @@
   cursor: pointer;
 }
 .bmgj-pick-option:hover {
-  border-color: #79b496;
-  background: #f3faf5;
+  border-color: #75adb8;
+  background: #f2f9fb;
 }
 .bmgj-pick-option[aria-pressed='true'] {
-  border-color: #286c50;
-  background: #286c50;
+  border-color: #236471;
+  background: #236471;
   color: #fff;
 }
 .bmgj-pick-search {
@@ -65,15 +65,15 @@
   min-height: 44px;
   margin-bottom: 8px;
   padding: 9px 12px;
-  border: 1px solid #b9d6c3;
+  border: 1px solid #b7d3d8;
   border-radius: 12px;
   background: #fff;
-  color: #203d33;
+  color: #1e3a3f;
   font: inherit;
   font-size: 15px;
 }
 .bmgj-pick-search:focus {
-  outline: 2px solid #286c50;
+  outline: 2px solid #236471;
   outline-offset: 1px;
 }
 .bmgj-pick-scroll {
@@ -83,7 +83,7 @@
 }
 .bmgj-pick-empty {
   margin: 6px 0 0;
-  color: #5b7368;
+  color: #597075;
   font-size: 14px;
 }
 .bmgj-pick-summary {
@@ -91,8 +91,8 @@
   padding: 11px 13px;
   border-radius: 13px;
   background: #fff;
-  border: 1px dashed #bcd9c5;
-  color: #2f5545;
+  border: 1px dashed #bad6db;
+  color: #2c5158;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
@@ -108,29 +108,29 @@
 .bmgj-role-action {
   min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid #cfe1d5;
+  border: 1px solid #cedfe2;
   border-radius: 14px;
   background: #fff;
-  color: #245f47;
+  color: #205863;
   font: inherit;
   font-size: 16px;
   font-weight: 750;
   cursor: pointer;
 }
 .bmgj-role-action:hover {
-  background: #f0f7f2;
+  background: #eff6f8;
 }
 .bmgj-role-action:disabled {
   opacity: 0.65;
   cursor: wait;
 }
 .bmgj-role-action-main {
-  border-color: #286c50;
-  background: #286c50;
+  border-color: #236471;
+  background: #236471;
   color: #fff;
 }
 .bmgj-role-action-main:hover {
-  background: #1a533c;
+  background: #164c57;
 }
 
 /* ── 로그인 남은 시간 */
@@ -142,8 +142,8 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #cfe5d7;
-  color: #2f5545;
+  border: 1px solid #cde2e7;
+  color: #2c5158;
   font-size: 14px;
   font-weight: 700;
 }
@@ -151,7 +151,7 @@
   margin-left: auto;
   font-size: 24px;
   font-weight: 850;
-  color: #166b46;
+  color: #106171;
   font-variant-numeric: tabular-nums;
 }
 .bmgj-login-soon {
@@ -169,7 +169,7 @@
   gap: 12px;
   margin: 8px 0 0;
   padding: 16px 14px;
-  border: 1px solid #e1ece4;
+  border: 1px solid #e0ebed;
   border-radius: 18px;
   background: #fbfdfb;
   min-width: 0;
@@ -178,7 +178,7 @@
   padding: 0 6px;
   font-size: 15px;
   font-weight: 750;
-  color: #203d33;
+  color: #1e3a3f;
 }
 .bmgj-info-row {
   display: flex;
@@ -187,7 +187,7 @@
   padding: 12px;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #e6efe8;
+  border: 1px solid #e5eef0;
 }
 .bmgj-info-row-head {
   display: flex;
@@ -196,7 +196,7 @@
 }
 .bmgj-info-row-head strong {
   font-size: 14px;
-  color: #2f5545;
+  color: #2c5158;
 }
 .bmgj-info-remove {
   min-height: 36px;
@@ -222,13 +222,13 @@
 .bmgj-info-empty {
   margin: 0;
   font-size: 13px;
-  color: #6b8273;
+  color: #697f84;
 }
 .bmgj-info-hint {
   margin: 0 0 2px;
   font-size: 13px;
   line-height: 1.5;
-  color: #4f6a5c;
+  color: #4d676c;
   word-break: keep-all;
 }
 select.bmgj-profile-input {
@@ -244,7 +244,7 @@ select.bmgj-profile-input {
 .bmgj-info-line small {
   display: block;
   font-size: 12px;
-  color: #697f72;
+  color: #677c81;
   font-weight: 600;
 }
 
@@ -260,7 +260,7 @@ select.bmgj-profile-input {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: #206947;
+  color: #1b606e;
 }
 
 /* ── 닫기 버튼(사용자 결정 2026-12-12): × 글자 대신 아래 화살표 아이콘을 가운데에 */
