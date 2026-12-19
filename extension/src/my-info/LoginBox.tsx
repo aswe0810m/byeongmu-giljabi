@@ -29,10 +29,10 @@ export function LoginBox({ connectUrl, syncedAt }: LoginBoxProps) {
   const left = loginRemainingMs(login, now);
   const loggedIn = left !== null;
 
-  // 로그인 중일 때만 1초마다 다시 그린다.
+  // 로그인 중일 때만 다시 그린다. 1초마다 그리면 원본 남은 시간과 최대 1초 어긋나므로 0.25초마다 그린다.
   useEffect(() => {
     if (!loggedIn) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(timer);
   }, [loggedIn]);
 
