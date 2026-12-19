@@ -19,23 +19,11 @@
 
 ## 버그
 
-### 로그아웃 뒤 병무민원 새 화면 위쪽에 로그인 버튼이 보이지 않음
-- 발견: 2026-11-26, 김도형, 내 정보 작업(PR #12)
-- 문제: 로그아웃 상태에서 원본 위쪽 링크(`#util_layout2`)의 글자는 `로그인`이 아니라 `접속하기`다. 새 화면은 `로그인` 글자만 찾아서 로그인 버튼을 그리지 않는다.
-- 위치: `extension/src/portal/portalDom.ts`의 `utilElements()` (`login` 찾는 줄)
-- 고칠 방향: `접속하기`도 로그인 링크로 본다. 내 정보는 같은 판단을 `src/my-info/portalLogin.ts`에서 따로 하고 있어서, 고친 뒤 이 판단을 한 곳으로 합칠 수 있다.
-
 ### 병무청 첫 화면에 안내 페이지가 뜨면 새 화면이 나오지 않음
 - 발견: 2026-11-26, 김도형, 내 정보 작업(PR #12)
 - 문제: 병무청 첫 화면(`www.mma.go.kr/`) 자리에 본인선택원 신청 안내 페이지가 떠 있을 때, 원래 첫 화면 요소를 찾지 못해 콘솔에 `[bmgj] DOM not found`가 나오고 새 화면이 적용되지 않는다.
 - 위치: `extension/src/content/main.tsx`의 `findOriginalDom()` 호출, `extension/src/content/mount.ts`의 `findOriginalDom()`
 - 고칠 방향: (아직 정하지 않음) 안내 페이지가 뜨는 경우에 화면을 어떻게 보여 줄지 먼저 정해야 한다.
-
-### 하위 페이지 게시판의 쪽 번호 중 지금 쪽이 아닌 번호가 작게 위로 치우침
-- 발견: 2026-12-02, 김도형, A-R01~A-R04 작업(`feature/a-r01-r04-pages`)
-- 문제: 공통 틀은 쪽 번호(`.page a span`)를 둥근 상자로 바꾸지만, 원본 `span.off`(지금 쪽이 아닌 번호)에 남은 여백·정렬 때문에 그 번호만 글자가 작게 위로 치우친다(예: FAQ 목록의 `2`). A-R03 FAQ는 그 페이지 CSS에서만 맞췄다.
-- 위치: `extension/src/subpage/content.css`의 `html.bmgj-sub #contents .page a span` 규칙
-- 고칠 방향: 같은 규칙에 `box-sizing: border-box; padding: 0; line-height: 1; font-size: 14px` 등을 더해 `.on`과 `.off`를 같은 크기 상자로 맞춘다. 그 뒤 `a-r01-r04.css`의 쪽 번호 규칙은 지울 수 있다.
 
 ### 병무청 첫 화면의 공지 팝업이 전체 메뉴·내 정보 창 위에 뜸
 - 발견: 2026-12-19, 김도형, 전체 메뉴 스크롤 수정(`fix/all-menu-double-scrollbar`)
