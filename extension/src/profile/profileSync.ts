@@ -433,23 +433,24 @@ async function fillFromMyInfo(): Promise<string> {
 
 // ── 통합지원서 화면의 버튼
 
+// 이 박스는 병무민원 통합지원서 화면에만 붙으므로 병무민원 남색(사용자 결정 2026-12-19: 병무청 초록, 병무민원 남색)
 const TOOL_CSS = `
 :host { all: initial; display: block; margin: 0 0 14px; }
-.box { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; border: 1px solid #cfe1d5; border-radius: 14px;
-  background: #f3faf5; padding: 14px 16px; color: #203d33; }
+.box { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; border: 1px solid #cfd4e1; border-radius: 14px;
+  background: #f3f4fa; padding: 14px 16px; color: #20263d; }
 .title { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
-.help { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #4f6a5c; word-break: keep-all; }
+.help { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #4f566a; word-break: keep-all; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 button { min-height: 40px; padding: 8px 16px; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 750; cursor: pointer;
-  border: 1px solid #286c50; }
-.fill { background: #286c50; color: #fff; }
-.pull { background: #fff; color: #286c50; }
+  border: 1px solid #283b6c; }
+.fill { background: #283b6c; color: #fff; }
+.pull { background: #fff; color: #283b6c; }
 button:disabled { opacity: .55; cursor: default; }
-button:focus-visible { outline: 3px solid #79b496; outline-offset: 2px; }
-.confirm { padding: 10px 12px; border-radius: 11px; background: #fff; border: 1px solid #cfe1d5; }
+button:focus-visible { outline: 3px solid #7987b4; outline-offset: 2px; }
+.confirm { padding: 10px 12px; border-radius: 11px; background: #fff; border: 1px solid #cfd4e1; }
 .question { margin: 0 0 8px; font-size: 14px; line-height: 1.55; font-weight: 700; word-break: keep-all; }
 [hidden] { display: none !important; }
-.status { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 650; color: #1f5a41; word-break: keep-all; }
+.status { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 650; color: #1f2b5a; word-break: keep-all; }
 .status:empty { display: none; }
 `;
 
