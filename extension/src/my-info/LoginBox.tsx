@@ -56,7 +56,7 @@ export function LoginBox({ connectUrl, syncedAt }: LoginBoxProps) {
         <p>
           {soon
             ? '곧 자동으로 로그아웃돼요. 병무민원 화면 위쪽의 ‘연장’을 눌러 시간을 늘려 주세요.'
-            : '시간 연장과 나가기는 병무민원 화면 위쪽에서 할 수 있어요.'}
+            : '시간 연장과 로그아웃은 병무민원 화면 위쪽에서 할 수 있어요.'}
         </p>
         {syncNote}
       </div>
