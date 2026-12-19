@@ -5,63 +5,15 @@
 // - 학교명·전공학과·자격/면허 명칭은 원본 검색 팝업이 숨은 코드값을 같이 넣는 읽기 전용 칸이라 채우지 않는다(가져오기만).
 // - 로그인 자격 증명·쿠키·세션 토큰·비밀번호·인증번호·주민등록번호·계좌·주소는 읽거나 저장하지 않는다.
 // - 성명·생년월일은 저장하지 않고, 다른 사람이 같은 브라우저로 로그인했는지 가리는 데만 해시로 쓴다.
-import { portalMenuUrl } from '../catalog/portalCards';
 import { LEVEL_SPECS, SCHOOL_LEVELS, levelSpec, matchOffice } from '../my-info/options';
-import { readSession } from '../portal/portalDom';
 import type { Education, License, Profile } from './profile';
 import {
-  PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_HASH, PROFILE_SYNC_KEY, cleanProfile, emptyEducation, emptyProfile, profileFromStorage,
+  PROFILE_KEY, PROFILE_KEY_V1, PROFILE_SYNC_KEY, cleanProfile, emptyEducation, emptyProfile, profileFromStorage,
 } from './profile';
 import { DEFAULT_PREFS, loadPrefs, subscribePrefs, type Prefs } from '../storage/prefs';
 
 const APPLICATION_PATH = '/caisBMHS/dmem/dmem/mwgr/gjwn/moveTHJWSJSGBJeongBoIR_M.do';
-const APPLICATION_MENU = '22041';
-const PENDING_LOGIN_KEY = 'bmgj.pendingProfileLogin';
-const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const TOOLS_ID = 'bmgj-apply-tools';
-
-/** 내 정보에서 연 탭만, 본인인증 후 병무청의 통합지원서 안내로 이동한다. */
-export function openProfileGuideAfterLogin(frame: HTMLIFrameElement): void {
-  const url = new URL(location.href);
-  let expiresAt = 0;
-  try {
-    if (url.hash === PROFILE_SYNC_HASH) {
-      expiresAt = Date.now() + LOGIN_WINDOW_MS;
-      // 본인인증이 포털 첫 화면으로 돌아와도 같은 탭에서 이 요청을 찾는다.
-      sessionStorage.setItem(PENDING_LOGIN_KEY, String(expiresAt));
-      url.hash = '';
-      history.replaceState(history.state, '', url);
-    } else {
-      expiresAt = Number(sessionStorage.getItem(PENDING_LOGIN_KEY));
-    }
-  } catch (error) {
-    // 저장소를 사용할 수 없으면 현재 문서에서만 인증 완료를 기다린다.
-    console.warn('[bmgj] pending login storage unavailable', error);
-  }
-
-  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return;
-
-  const check = () => {
-    const expired = expiresAt <= Date.now();
-    if (!expired && !readSession(frame).canLogout) return;
-
-    window.clearInterval(timer);
-    frame.removeEventListener('load', check);
-    try {
-      sessionStorage.removeItem(PENDING_LOGIN_KEY);
-    } catch (error) {
-      console.warn('[bmgj] pending login storage unavailable', error);
-    }
-
-    if (!expired && url.searchParams.get('menuNo') !== APPLICATION_MENU) {
-      location.assign(portalMenuUrl(APPLICATION_MENU));
-    }
-  };
-
-  const timer = window.setInterval(check, 750);
-  frame.addEventListener('load', check);
-  check();
-}
 
 // ── 표 읽기 공통
 
