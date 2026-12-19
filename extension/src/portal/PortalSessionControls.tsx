@@ -1,5 +1,6 @@
 // 헤더의 로그인 상태(사용자 결정 2026-11-12). 원본 첫 화면의 남은 시간·연장·나가기(또는 로그인)를
 // 자주(0.25초마다) 읽어 보여 주고, 누르면 원본 요소를 대신 누른다.
+// 원본 '나가기'는 실제로 로그아웃이라, 헤더 버튼 글자는 '로그아웃'으로 쓴다(사용자 결정 2026-12-19).
 import { Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { PortalSession } from './portalDom';
@@ -42,7 +43,7 @@ export function PortalSessionControls({ frame }: { frame: HTMLIFrameElement }) {
       )}
       {session.canLogout && (
         <button type="button" className="bmgj-text-btn" onClick={() => clickSession(frame, 'logout')}>
-          나가기
+          로그아웃
         </button>
       )}
       {session.canLogin && (

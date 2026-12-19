@@ -69,6 +69,13 @@ export function SubpageApp({ page, dom, hosts, mounts, initialPrefs, allMenu, no
     setHostsVisible(hosts, improved);
   }, [improved, noticeOriginal, dom, hosts, page.kind, page.entry, isNotice]);
 
+  // 화면을 바꾸면 본문 폭이 달라진다. 원본이 이미 그린 카카오 지도(예: B-R03 동원 표준훈련장 가는길)는
+  // 처음 폭 그대로 남아 오른쪽이 비므로, 창 크기가 바뀐 것처럼 알려 지도가 새 폭에 맞게 다시 그리게 한다.
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    return () => window.cancelAnimationFrame(id);
+  }, [improved]);
+
   // 다른 탭의 변경 반영(메인과 같은 저장값).
   useEffect(
     () =>
