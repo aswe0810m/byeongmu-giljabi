@@ -123,7 +123,7 @@ export function MyInfoWidget({ isMainPage }: { isMainPage: boolean }) {
         <button
           ref={buttonRef}
           type="button"
-          className="bmgj-float"
+          className="bmgj-float bmgj-my-info-float"
           aria-expanded={shown}
           aria-controls={PANEL_ID}
           onClick={toggle}

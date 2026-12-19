@@ -435,21 +435,21 @@ async function fillFromMyInfo(): Promise<string> {
 
 const TOOL_CSS = `
 :host { all: initial; display: block; margin: 0 0 14px; }
-.box { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; border: 1px solid #cfe1d5; border-radius: 14px;
-  background: #f3faf5; padding: 14px 16px; color: #203d33; }
+.box { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; border: 1px solid #cedfe2; border-radius: 14px;
+  background: #f2f9fb; padding: 14px 16px; color: #1e3a3f; }
 .title { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
-.help { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #4f6a5c; word-break: keep-all; }
+.help { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #4d676c; word-break: keep-all; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 button { min-height: 40px; padding: 8px 16px; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 750; cursor: pointer;
-  border: 1px solid #286c50; }
-.fill { background: #286c50; color: #fff; }
-.pull { background: #fff; color: #286c50; }
+  border: 1px solid #236471; }
+.fill { background: #236471; color: #fff; }
+.pull { background: #fff; color: #236471; }
 button:disabled { opacity: .55; cursor: default; }
-button:focus-visible { outline: 3px solid #79b496; outline-offset: 2px; }
-.confirm { padding: 10px 12px; border-radius: 11px; background: #fff; border: 1px solid #cfe1d5; }
+button:focus-visible { outline: 3px solid #75adb8; outline-offset: 2px; }
+.confirm { padding: 10px 12px; border-radius: 11px; background: #fff; border: 1px solid #cedfe2; }
 .question { margin: 0 0 8px; font-size: 14px; line-height: 1.55; font-weight: 700; word-break: keep-all; }
 [hidden] { display: none !important; }
-.status { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 650; color: #1f5a41; word-break: keep-all; }
+.status { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 650; color: #1b535e; word-break: keep-all; }
 .status:empty { display: none; }
 `;
 
