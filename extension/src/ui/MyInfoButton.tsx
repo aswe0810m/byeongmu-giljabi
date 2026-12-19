@@ -1,6 +1,7 @@
 import { User } from 'lucide-react';
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { MyInfoPanel } from './MyInfoDialog';
+import myInfoPortalCss from '../my-info/myInfoPortalTheme.css?inline';
 
 // 3.6 내 정보 — 팀 구현(bmgj-recruit-dday-update, v0.5.1)을 소스로 옮김(0.4.8).
 // 오른쪽 가장자리에 마우스를 올리면 서랍처럼 열리고(떠나면 0.32초 뒤 닫힘), 버튼을 누르면 고정해서 연다.
@@ -94,6 +95,7 @@ export function MyInfoWidget({ isMainPage }: { isMainPage: boolean }) {
 
   return (
     <>
+      <style>{myInfoPortalCss /* 병무민원에서만 남색(myInfoPortalTheme.css) */}</style>
       <button
         type="button"
         className="bmgj-edge-trigger"

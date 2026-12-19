@@ -1,0 +1,425 @@
+/* 내 정보 병무민원 색(사용자 결정 2026-12-19): 병무청에서는 초록, 병무민원에서는 남색.
+   ui/styles.css(내 정보 구역)와 my-info/myInfo.css의 초록 색값을 색상각을 병무민원 남색(230°)으로, 채도를 1.5배로 바꿔
+   병무민원 화면(:host(.bmgj-theme-portal))에서만 덮어쓴다. 밝기는 그대로라 글자 대비도 원래와 거의 같다.
+   덮어쓴 규칙끼리 순서가 원래와 같도록 그 규칙의 다른 색 속성도 함께 옮긴다.
+   이 파일은 생성한 것: 내 정보 초록 색을 바꾸면 이 파일도 다시 만들어야 한다(만든 방법: docs/my-info.md). */
+:host(.bmgj-theme-portal) .bmgj-icon-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text)
+}
+:host(.bmgj-theme-portal) .bmgj-info-current dt {
+    color: var(--text-sub)
+}
+:host(.bmgj-theme-portal) .bmgj-info-actions {
+    border-top: 1px solid var(--border)
+}
+:host(.bmgj-theme-portal) .bmgj-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text)
+}
+:host(.bmgj-theme-portal) .bmgj-btn:hover {
+    background: var(--choice-bg)
+}
+:host(.bmgj-theme-portal) .bmgj-info-group[aria-pressed="true"] {
+    background: var(--highlight-bg);
+    border-color: var(--highlight-border)
+}
+:host(.bmgj-theme-portal) .bmgj-confirm {
+    background: var(--strip-bg)
+}
+:host(.bmgj-theme-portal) .bmgj-floating {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    box-shadow: var(--panel-shadow);
+    color: var(--text)
+}
+:host(.bmgj-theme-portal) .bmgj-floating-msg {
+    color: var(--text-sub)
+}
+:host(.bmgj-theme-portal) .bmgj-edge-trigger {
+    border: 0 !important;
+    background: transparent !important
+}
+:host(.bmgj-theme-portal) .bmgj-edge-mark {
+    background: #909bd1 !important;
+    box-shadow: -3px 0 14px rgba(13, 28, 103, 0.16) !important
+}
+:host(.bmgj-theme-portal) .bmgj-edge-trigger:hover .bmgj-edge-mark,
+:host(.bmgj-theme-portal) .bmgj-edge-trigger:focus-visible .bmgj-edge-mark {
+    background: #14267f !important
+}
+:host(.bmgj-theme-portal) .bmgj-edge-trigger:focus-visible {
+    outline: 3px solid #11299f !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating {
+    border: 1px solid rgba(184, 190, 220, 0.85) !important;
+    background: #fff !important;
+    box-shadow: 0 24px 75px rgba(8, 18, 71, 0.18),
+    0 6px 20px rgba(8, 18, 71, 0.08) !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating .bmgj-icon-btn {
+    background: #eef0f8 !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating .bmgj-icon-btn:hover {
+    background: #dfe2f1 !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating .bmgj-info-current {
+    background: #f4f5fa !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating .bmgj-info-actions {
+    border-color: #e0e3f1 !important
+}
+:host(.bmgj-theme-portal) .bmgj-floating.bmgj-profile-drawer {
+    color: #192044 !important
+}
+:host(.bmgj-theme-portal) .bmgj-profile-header {
+    border-bottom: 1px solid #e5e7f0;
+    background: linear-gradient(120deg, #fff, #f6f7fc)
+}
+:host(.bmgj-theme-portal) .bmgj-profile-eyebrow {
+    color: #445298
+}
+:host(.bmgj-theme-portal) .bmgj-profile-header h2 {
+    color: #111942
+}
+:host(.bmgj-theme-portal) .bmgj-profile-subtitle {
+    color: #636881
+}
+:host(.bmgj-theme-portal) .bmgj-profile-close {
+    border: 0;
+    background: #eceef7;
+    color: #1a2351
+}
+:host(.bmgj-theme-portal) .bmgj-profile-close:hover {
+    background: #d8dcef
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login {
+    background: #ebedfa;
+    border: 1px solid #cacfeb
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login strong {
+    color: #0b1858
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login p {
+    color: #464d71
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login-button {
+    background: #112481;
+    color: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login-button:hover {
+    background: #06176d;
+    color: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-profile-login p.bmgj-profile-login-note {
+    color: #565c7d
+}
+:host(.bmgj-theme-portal) .bmgj-profile-loading {
+    color: #5e637f
+}
+:host(.bmgj-theme-portal) .bmgj-profile-section-heading h3 {
+    color: #192044
+}
+:host(.bmgj-theme-portal) .bmgj-profile-section-heading span {
+    color: #656b88
+}
+:host(.bmgj-theme-portal) .bmgj-profile-field {
+    color: #232c57
+}
+:host(.bmgj-theme-portal) .bmgj-profile-field-name {
+    color: #394167
+}
+:host(.bmgj-theme-portal) .bmgj-profile-input {
+    border: 1px solid #d5d8e8 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #192044 !important
+}
+:host(.bmgj-theme-portal) .bmgj-profile-input:focus {
+    outline: 2px solid #6a79c3 !important
+}
+:host(.bmgj-theme-portal) .bmgj-profile-primary {
+    border: 1px solid #17287d;
+    color: #fff;
+    background: #17287d
+}
+:host(.bmgj-theme-portal) .bmgj-profile-primary:hover {
+    background: #0c1a61
+}
+:host(.bmgj-theme-portal) .bmgj-profile-secondary {
+    border: 1px solid #d3d6e6;
+    background: #fff;
+    color: #262f5e
+}
+:host(.bmgj-theme-portal) .bmgj-profile-secondary:hover {
+    background: #eef0f9
+}
+:host(.bmgj-theme-portal) .bmgj-profile-value {
+    background: #f5f6fa;
+    border: 1px solid #ebecf2
+}
+:host(.bmgj-theme-portal) .bmgj-profile-value dt {
+    color: #636985
+}
+:host(.bmgj-theme-portal) .bmgj-profile-value dd {
+    color: #1c244f
+}
+:host(.bmgj-theme-portal) .bmgj-profile-text-button {
+    border: 0;
+    background: transparent;
+    color: #17287d
+}
+:host(.bmgj-theme-portal) .bmgj-profile-deadline {
+    border: 1px dashed #c9cde2;
+    background: #f7f8fc
+}
+:host(.bmgj-theme-portal) .bmgj-profile-deadline p {
+    color: #666b86
+}
+:host(.bmgj-theme-portal) .bmgj-profile-settings {
+    border: 1px solid #dee0eb;
+    background: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-profile-settings summary {
+    color: #1d2550
+}
+:host(.bmgj-theme-portal) .bmgj-profile-settings p {
+    color: #5a607c
+}
+:host(.bmgj-theme-portal) .bmgj-profile-group-buttons button {
+    border: 1px solid #dbdeeb;
+    background: #fff;
+    color: #343d69
+}
+:host(.bmgj-theme-portal) .bmgj-profile-group-buttons button[aria-pressed="true"] {
+    background: #e0e4f8;
+    border-color: #7785cb
+}
+:host(.bmgj-theme-portal) .bmgj-profile-confirm {
+    background: #f4f5f9;
+    border: 1px solid #dadce9
+}
+:host(.bmgj-theme-portal) .bmgj-profile-confirm button {
+    border: 1px solid #c9cde2;
+    background: #fff;
+    color: #1c275d
+}
+:host(.bmgj-theme-portal) .bmgj-profile-privacy {
+    color: #70748b
+}
+:host(.bmgj-theme-portal) .bmgj-profile-footer {
+    background: #fff;
+    border-top: 1px solid #e3e5ef;
+    color: #485285
+}
+:host(.bmgj-theme-portal) .bmgj-profile-drawer button:focus-visible,
+:host(.bmgj-theme-portal) .bmgj-profile-drawer a:focus-visible,
+:host(.bmgj-theme-portal) .bmgj-profile-drawer summary:focus-visible {
+    outline: 2px solid #374bb0
+}
+:host(.bmgj-theme-portal) .bmgj-role-setup {
+    background: linear-gradient(145deg, #f4f5fc 0%, #e7eafa 100%);
+    border: 1px solid #c7cdeb;
+    box-shadow: 0 10px 28px rgba(12, 26, 99, 0.07)
+}
+:host(.bmgj-theme-portal) .bmgj-role-eyebrow {
+    color: #142786
+}
+:host(.bmgj-theme-portal) .bmgj-role-setup h3 {
+    color: #101946
+}
+:host(.bmgj-theme-portal) .bmgj-role-help {
+    color: #51587a
+}
+:host(.bmgj-theme-portal) .bmgj-role-hint {
+    color: #4a5486
+}
+:host(.bmgj-theme-portal) .bmgj-role-deadline {
+    border-color: #b7bfe7;
+    background: linear-gradient(125deg, #eceffd 0%, #f5f6fe 58%, #fff 100%)
+}
+:host(.bmgj-theme-portal) .bmgj-role-prototype-badge {
+    background: #f0eddf;
+    color: #806e36
+}
+:host(.bmgj-theme-portal) .bmgj-role-label {
+    color: #4c547b
+}
+:host(.bmgj-theme-portal) .bmgj-role-name {
+    color: #0e1b5d
+}
+:host(.bmgj-theme-portal) .bmgj-role-date {
+    color: #585f82
+}
+:host(.bmgj-theme-portal) .bmgj-role-days {
+    color: #011680
+}
+:host(.bmgj-theme-portal) .bmgj-role-deadline-foot {
+    color: #464f7e
+}
+:host(.bmgj-theme-portal) .bmgj-role-disclaimer {
+    color: #8b6a3a !important
+}
+:host(.bmgj-theme-portal) .bmgj-profile-sync-note {
+    background: #ebedfa;
+    color: #172778 !important
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-official {
+    background: #e3e6f8 !important;
+    color: #11237d !important
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-next {
+    background: #fff;
+    border: 1px solid #d3d7ee
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-next strong {
+    color: #202956
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-next p {
+    color: #4a527d
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-next a,
+:host(.bmgj-theme-portal) .bmgj-recruit-index-link {
+    color: #0e207b
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-status {
+    background: #d5dbf7;
+    color: #061c8a
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-empty {
+    background: #fff;
+    border: 1px solid #d5d9ed
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-empty strong {
+    color: #273163
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-empty p {
+    color: #61667f
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-waiting {
+    color: #686d89
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-upcoming h4 {
+    color: #192459
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-row {
+    background: #fff;
+    border: 1px solid #d4d8ed;
+    color: #273163
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-row-month {
+    color: #2f4096
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-row small {
+    color: #606685
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-checked {
+    color: #5f678d
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-error {
+    color: #a24d27
+}
+:host(.bmgj-theme-portal) .bmgj-pick-step {
+    border: 0
+}
+:host(.bmgj-theme-portal) .bmgj-pick-step legend {
+    color: #192044
+}
+:host(.bmgj-theme-portal) .bmgj-pick-num {
+    background: #17287d;
+    color: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-pick-option {
+    border: 1px solid #cbcfe5;
+    background: #fff;
+    color: #212a56
+}
+:host(.bmgj-theme-portal) .bmgj-pick-option:hover {
+    border-color: #6a79c3;
+    background: #f1f3fc
+}
+:host(.bmgj-theme-portal) .bmgj-pick-option[aria-pressed='true'] {
+    border-color: #17287d;
+    background: #17287d;
+    color: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-pick-search {
+    border: 1px solid #b2b9dd;
+    background: #fff;
+    color: #192044
+}
+:host(.bmgj-theme-portal) .bmgj-pick-search:focus {
+    outline: 2px solid #17287d
+}
+:host(.bmgj-theme-portal) .bmgj-pick-empty {
+    color: #555b79
+}
+:host(.bmgj-theme-portal) .bmgj-pick-summary {
+    background: #fff;
+    border: 1px dashed #b5bce0;
+    color: #262f5e
+}
+:host(.bmgj-theme-portal) .bmgj-role-action {
+    border: 1px solid #cbcfe5;
+    background: #fff;
+    color: #15246e
+}
+:host(.bmgj-theme-portal) .bmgj-role-action:hover {
+    background: #eef0f9
+}
+:host(.bmgj-theme-portal) .bmgj-role-action-main {
+    border-color: #17287d;
+    background: #17287d;
+    color: #fff
+}
+:host(.bmgj-theme-portal) .bmgj-role-action-main:hover {
+    background: #0c1a61
+}
+:host(.bmgj-theme-portal) .bmgj-login-on .bmgj-login-time {
+    background: #fff;
+    border: 1px solid #cacfeb;
+    color: #262f5e
+}
+:host(.bmgj-theme-portal) .bmgj-login-on .bmgj-login-time b {
+    color: #011680
+}
+:host(.bmgj-theme-portal) .bmgj-login-soon {
+    background: #fff6e8;
+    border-color: #f0d6a8
+}
+:host(.bmgj-theme-portal) .bmgj-login-soon .bmgj-login-time b {
+    color: #a4570a
+}
+:host(.bmgj-theme-portal) .bmgj-info-group {
+    border: 1px solid #dee1ef;
+    background: #fbfbfe
+}
+:host(.bmgj-theme-portal) .bmgj-info-group legend {
+    color: #192044
+}
+:host(.bmgj-theme-portal) .bmgj-info-row {
+    background: #fff;
+    border: 1px solid #e4e6f1
+}
+:host(.bmgj-theme-portal) .bmgj-info-row-head strong {
+    color: #262f5e
+}
+:host(.bmgj-theme-portal) .bmgj-info-remove {
+    border: 0;
+    background: transparent;
+    color: #a23b2f
+}
+:host(.bmgj-theme-portal) .bmgj-info-empty {
+    color: #656b88
+}
+:host(.bmgj-theme-portal) .bmgj-info-hint {
+    color: #484f71
+}
+:host(.bmgj-theme-portal) .bmgj-info-line small {
+    color: #636985
+}
+:host(.bmgj-theme-portal) .bmgj-recruit-empty a {
+    color: #0e207b
+}
