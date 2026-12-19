@@ -691,6 +691,10 @@ a { color: inherit; }
   flex-direction: column;
   height: min(720px, calc(100vh - 32px));
 }
+/* 전체 메뉴 창은 늘 화면 안에 들어가는 높이라 뒤 덮개는 스크롤하지 않는다.
+   덮개가 overflow-y:auto면 안쪽 목록의 긴 내용까지 스크롤 길이로 잡혀, 페이지 스크롤 줄 옆에 줄이 하나 더 생겼다(2026-12-19 사용자 제보).
+   덮개 위에서 굴린 휠이 뒤 화면으로 넘어가지 않게 하는 것은 AllMenuDialog.tsx의 stopBackgroundWheel. */
+.bmgj-overlay:has(> .bmgj-allmenu) { overflow-y: hidden; }
 .bmgj-allmenu-search { width: 100%; margin-top: 16px; }
 .bmgj-allmenu-scroll { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; }
 .bmgj-allmenu-body {

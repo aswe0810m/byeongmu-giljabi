@@ -37,6 +37,13 @@
 - 위치: `extension/src/subpage/content.css`의 `html.bmgj-sub #contents .page a span` 규칙
 - 고칠 방향: 같은 규칙에 `box-sizing: border-box; padding: 0; line-height: 1; font-size: 14px` 등을 더해 `.on`과 `.off`를 같은 크기 상자로 맞춘다. 그 뒤 `a-r01-r04.css`의 쪽 번호 규칙은 지울 수 있다.
 
+### 병무청 첫 화면의 공지 팝업이 전체 메뉴·내 정보 창 위에 뜸
+- 발견: 2026-12-19, 김도형, 전체 메뉴 스크롤 수정(`fix/all-menu-double-scrollbar`)
+- 문제: 병무청 첫 화면에 원본 공지 팝업(`#pop2032.layerPopup`)이 떠 있을 때 전체 메뉴를 열면, 팝업이 어두운 덮개 위에 그대로 보이고 메뉴 창 왼쪽을 가린다.
+  팝업을 감싼 원본 요소(`.skip_t`)의 `z-index`가 최댓값(2147483647)이라 덮개(`.bmgj-overlay`, 2147483600)보다 위에 있다.
+- 위치: `extension/src/ui/styles.css`의 `.bmgj-overlay`, 원본 `.skip_t`
+- 고칠 방향: (아직 정하지 않음) 원본 요소는 바꾸지 않으므로, 대화상자가 열린 동안만 팝업을 가릴지(예: 덮개를 `<dialog>`의 top layer로 띄우기) 정해야 한다.
+
 ## 고칠 만한 것
 
 ### 하위 페이지 안내 상자(.board_box)가 패널 너비보다 좁음
