@@ -172,7 +172,10 @@ async function start(): Promise<void> {
 
   const dom = findOriginalDom();
   if (!dom) {
-    console.error('[bmgj] DOM not found');
+    // 병무청이 첫 화면 자리에 본인선택원 신청 안내 같은 페이지를 띄우면 원래 첫 화면 요소가 없다.
+    // 그 페이지는 그대로 보여 주고 다른 하위 페이지처럼 내 정보 버튼만 붙인다(사용자 결정 2026-12-20).
+    console.warn('[bmgj] main page DOM not found, showing original page with my-info button');
+    startWidgetOnly();
     return;
   }
 

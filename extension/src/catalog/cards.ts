@@ -49,13 +49,23 @@ const rawCards: HomeCard[] = [
     id: 'A-M02', title: '지원서 작성/수정/취소',
     description: '민원포털에서 모집병 지원서를 작성·수정·취소해요.',
     icon: 'file-pen', tone: 'blue',
-    links: [{ label: '지원서 작성/수정/취소', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22041', newTab: true }],
+    // 작성·수정·취소가 병무민원에서 다른 화면이라 링크를 나눔(사용자 결정 2026-12-20).
+    links: [
+      { label: '통합지원서 작성', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22041', newTab: true },
+      { label: '지원서 수정', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22043', newTab: true },
+      { label: '지원서 접수취소', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22045', newTab: true },
+    ],
   },
   {
     id: 'A-M03', title: '군지원 서비스(민원/조회)',
     description: '민원포털에서 지원 결과 등을 조회해요.',
     icon: 'search', tone: 'blue',
-    links: [{ label: '군지원 서비스(민원/조회)', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22037', newTab: false }],
+    // 22037(군지원 메인)은 병무길잡이가 바꾸지 않는 안내 화면이라, 바뀐 화면이 있는 조회 메뉴로 바로 보냄(사용자 결정 2026-12-20).
+    links: [
+      { label: '실시간 지원현황', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22039', newTab: false },
+      { label: '지원서접수결과·수험표조회', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22052', newTab: false },
+      { label: '합격여부조회', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22053', newTab: false },
+    ],
   },
   {
     id: 'A-M04', title: '이달의 모집계획',
