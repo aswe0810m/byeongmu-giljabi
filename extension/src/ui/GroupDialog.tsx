@@ -13,10 +13,11 @@ const CHOICES: { group: GroupId; description: string }[] = [
   { group: 'B', description: '병적증명서 발급 안내, 동원훈련 안내 등' },
 ];
 
-// 3.1 첫 방문 그룹 선택창. 배경 클릭으로는 닫히지 않는다.
+// 3.1 첫 방문 그룹 선택창. 배경 클릭이나 Esc로는 닫히지 않는다.
 export function GroupDialog({ onSelect, onShowOriginal }: GroupDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const onEscape = useCallback(() => onShowOriginal(), [onShowOriginal]);
+  // Esc로는 닫지 않는다. 원래 화면 전환은 저장되므로 버튼으로만(사용자 결정 2026-12-20).
+  const onEscape = useCallback(() => {}, []);
   useModal(dialogRef, onEscape);
 
   return (
