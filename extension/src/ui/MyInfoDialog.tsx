@@ -21,6 +21,7 @@ import { LoginBox } from '../my-info/LoginBox';
 import { MY_INFO_LOGIN_URL } from '../my-info/loginReturn';
 import { targetSchedules } from '../my-info/match';
 import myInfoCss from '../my-info/myInfo.css?inline';
+import myInfoPortalCss from '../my-info/myInfoPortalTheme.css?inline';
 import { ProfileFormFields, ProfileValues } from '../my-info/ProfileForm';
 import { RolePicker } from '../my-info/RolePicker';
 import type { Prefs } from '../storage/prefs';
@@ -300,6 +301,7 @@ export function MyInfoPanel({ id, focusOnOpen, isMainPage, onClose }: MyInfoPane
       }}
     >
       <style>{myInfoCss}</style>
+      <style>{myInfoPortalCss /* 병무민원에서만 남색(myInfoPortalTheme.css) */}</style>
       <div className="bmgj-profile-header">
         <div>
           <p className="bmgj-profile-eyebrow">병무길잡이 · 내 정보</p>
