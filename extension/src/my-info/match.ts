@@ -45,6 +45,16 @@ function search(cache: RecruitCache | null, branch: RoleBranch, keywords: string
   return [];
 }
 
+/**
+ * 이달의 모집계획 표에서 해군·해병대는 모집분야 칸 없이 '해 군'처럼 군 이름 한 줄로만 나온다.
+ * 그 줄은 그 군의 일반·전문기술·전문특기병 접수를 모두 이른다(26-12회차 해군 공고 '모집분야' 확인, 2026-12-20).
+ * 군 이름만 있는 줄만 쓴다: 공군 줄('공군 전문기술병, 전문특기병')처럼 분야가 적힌 줄은 그 분야만 이른다.
+ */
+function wholeBranchRows(cache: RecruitCache | null, branch: RoleBranch): RecruitRecord[] {
+  return recruitForRole(cache, branch.label)
+    .filter((item) => item.source === '이달의 모집계획' && norm(item.label) === norm(branch.label));
+}
+
 export function targetSchedules(cache: RecruitCache | null, target: Target): TargetSchedules {
   const branch = findBranch(target.branch);
   const kind = findKind(branch, target.kind);
@@ -67,7 +77,8 @@ export function targetSchedules(cache: RecruitCache | null, target: Target): Tar
       if (branch.id !== 'army') keywords.splice(keywords.indexOf(kind.keyword), 1, branch.label);
     }
   }
-  return { list: search(cache, branch, keywords), missingIn: null };
+  const list = search(cache, branch, keywords);
+  return { list: list.length ? list : wholeBranchRows(cache, branch), missingIn: null };
 }
 
 /** 예전 호출용: 일정 목록만 */
