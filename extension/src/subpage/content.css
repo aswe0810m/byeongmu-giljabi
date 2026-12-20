@@ -300,13 +300,20 @@ html.bmgj-sub #contents table.board_notice tr.bg th { background: var(--bmgj-hig
 html.bmgj-sub #contents table.board_notice strong { color: var(--bmgj-text) !important; }
 html.bmgj-sub #contents table.notice_view td.con_text { padding: 20px 16px !important; }
 html.bmgj-sub #contents table.notice_view td.con_text table { border-top: 0 !important; }
+/* 원본 span.off(지금 쪽이 아닌 번호)에 남은 여백·줄 높이·글자 크기 때문에 그 번호만 작게 위로 치우치므로 .on과 같은 상자로 맞춘다 */
 html.bmgj-sub #contents .page a span {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 36px;
   height: 36px;
+  margin: 0 !important;
+  padding: 0 !important;
   border-radius: 10px;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  vertical-align: middle;
 }
 html.bmgj-sub #contents .page a span.on { background: var(--bmgj-brand); color: #FFFFFF; }
 

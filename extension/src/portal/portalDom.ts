@@ -153,7 +153,8 @@ function utilElements(frame: HTMLIFrameElement) {
     counter: util.querySelector<HTMLElement>('#counter'),
     extend: util.querySelector<HTMLInputElement>('#resetBtn'),
     logout: util.querySelector<HTMLAnchorElement>('a[onclick*="gf_moveLogout_ID"]'),
-    login: anchors.find((a) => (a.textContent ?? '').replace(/\s+/g, '').includes('로그인')) ?? null,
+    // 로그아웃 상태의 로그인 링크는 '로그인'이 아니라 '접속하기'로 보인다(2026-11-26 확인).
+    login: anchors.find((a) => /^(로그인|접속하기)$/.test((a.textContent ?? '').replace(/\s+/g, ''))) ?? null,
   };
 }
 
