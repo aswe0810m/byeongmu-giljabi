@@ -2,6 +2,12 @@
   "manifest_version": 3,
   "name": "병무길잡이",
   "version": "0.10.0",
+  "description": "병무청·병무민원 누리집을 찾기 쉬운 화면으로 바꿔 보여 줘요. 병무청 공식 서비스가 아닌 학생 프로젝트예요.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage"
   ],

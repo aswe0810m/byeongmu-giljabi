@@ -182,6 +182,11 @@
 - `HomeCard.tone` 필드는 명세 형식대로 남기고 모든 카드에 `'blue'`를 넣음. `'solid'`는 `IconTone`에서 빼고 `.bmgj-card--highlight`, `.bmgj-icon--solid` 규칙을 지움. `mint`·`sand` 스타일은 남겨 둠.
 - 병무민원 화면의 `blue`는 그 화면 색 변수(`--icon-blue-bg`·`--icon-blue-fg`)를 따름.
 
+## 확장 설명과 아이콘 (사용자 결정 2026-12-20)
+- `manifest.json`의 `description`: 무엇을 하는지와 함께 "병무청 공식 서비스가 아닌 학생 프로젝트"임을 적음(README 설계 원칙: 공식 서비스처럼 보이게 하지 않음).
+- `icons`(16·48·128px): 병무청 로고 대신 확장 브랜드 초록(`--brand-start`·`--brand-end`) 둥근 네모에 흰 나침반 바늘(길잡이). 16px은 작아서 둥근 테두리 원을 빼고 바늘만 크게 그림.
+- 그림은 `assets/icons/make_icons.py`(Python Pillow)로 만든 PNG. 바꾸려면 그 파일을 고쳐 `python3 assets/icons/make_icons.py assets/icons <보기용.png>`로 다시 만든다. 빌드(`vite.config.ts`)가 `dist/icons/`로 복사한다.
+
 ## 첫 화면 자리에 안내 페이지가 뜰 때 (사용자 결정 2026-12-20)
 
 - 병무청이 첫 화면(`/`, `/index.do`) 자리에 본인선택원 신청 안내 같은 페이지를 띄우면 원래 첫 화면 요소(`#secrion`, 전체 메뉴 버튼)가 없다.
