@@ -1,7 +1,7 @@
 // 내 정보 — 인적사항 칸의 '통합지원서에서 불러오기' 버튼(사용자 결정 2026-12-19).
 // 로그인 전에도 누를 수 있다. 누르면 한 번 더 묻고(내 정보의 학력·자격/면허가 지원서 내용으로 바뀌므로), '불러오기'를 눌러야 움직인다.
 // 움직이면 이 탭이 병무민원으로 옮겨 가 로그인(전이면) → 통합지원서 → 기본정보 화면에서 자동으로 불러온다(importFromApplication.ts).
-// 지원서→내 정보는 이 버튼 하나로만 한다(지원서 위쪽의 '내 정보에 가져오기'는 없앰, 사용자 결정 2026-12-19).
+// 통합지원서 화면에 있을 때는 지원서 위쪽의 '내 정보에 가져오기'로도 같은 일을 한다.
 import { useEffect, useState } from 'react';
 import { startImportFromApplication, takeImportResult } from './importFromApplication';
 import type { PortalLogin } from './portalLogin';

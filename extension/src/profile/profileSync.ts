@@ -1,9 +1,9 @@
 // 병무민원 통합지원서 ↔ 내 정보 연결(사용자 결정 2026-11-26).
-// - 통합지원서 화면 위쪽 박스의 '내 정보로 채우기': 내 정보에 저장한 값을 지원서 입력칸에 넣는다(값이 있어도 덮어씀).
-//   제출·다음 단계는 누르지 않는다.
-// - 지원서 → 내 정보는 내 정보 창의 '통합지원서에서 불러오기' 하나로만 한다(사용자 결정 2026-12-19). 그 버튼이 남긴 요청이
-//   있을 때만 기본정보 화면이 열리면 한 번 읽어 내 정보에 저장한다. 요청 없이 화면을 열자마자 읽지는 않는다.
-//   (예전 지원서 위쪽의 '내 정보에 가져오기' 버튼은 같은 일을 하는 버튼이 두 개라 없앰)
+// - 예전처럼 화면을 열자마자 자동으로 읽지 않는다. 통합지원서 화면의 버튼 두 개로만 움직인다.
+//   · '내 정보로 채우기': 내 정보에 저장한 값을 지원서 입력칸에 넣는다(값이 있어도 덮어씀). 제출·다음 단계는 누르지 않는다.
+//   · '내 정보에 가져오기': 지원서에 보이는 값을 내 정보에 저장한다.
+// - 내 정보 창의 '통합지원서에서 불러오기'(사용자 결정 2026-12-19)가 남긴 요청이 있으면, 기본정보 화면이 열릴 때 한 번 읽어
+//   '내 정보에 가져오기'와 같이 저장한다. 요청 없이 화면을 열자마자 읽지는 않는다.
 // - 학교명·전공학과·자격/면허 명칭은 원본 검색 팝업이 숨은 코드값을 같이 넣는 읽기 전용 칸이라 채우지 않는다(가져오기만).
 // - 로그인 자격 증명·쿠키·세션 토큰·비밀번호·인증번호·주민등록번호·계좌·주소는 읽거나 저장하지 않는다.
 // - 성명·생년월일은 저장하지 않고, 다른 사람이 같은 브라우저로 로그인했는지 가리는 데만 해시로 쓴다.
@@ -304,7 +304,7 @@ async function pullIntoMyInfo(): Promise<string> {
     `학력 ${pulled.education.length}줄`,
     `자격/면허 ${pulled.licenses.length}개`,
   ];
-  return `내 정보에 불러왔어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
+  return `내 정보에 저장했어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
 }
 
 // ── 채우기: 내 정보 → 지원서
@@ -467,9 +467,10 @@ function mountTools(): boolean {
   shadow.innerHTML = `<style>${TOOL_CSS}</style>
 <section class="box" aria-label="병무길잡이 내 정보 연결">
   <p class="title">병무길잡이 · 내 정보 연결</p>
-  <p class="help">내 정보에 저장한 연락처·응시지역·학력(학년·졸업구분 등)·자격/면허 취득시기를 이 지원서에 넣어요. 이미 적힌 값도 바뀌고, 저장·제출은 직접 해야 해요.<br>이 지원서 내용을 내 정보에 저장하려면 내 정보 창의 ‘통합지원서에서 불러오기’를 눌러요.</p>
+  <p class="help">채우기: 내 정보에 저장한 연락처·응시지역·학력(학년·졸업구분 등)·자격/면허 취득시기를 이 지원서에 넣어요. 이미 적힌 값도 바뀌고, 저장·제출은 직접 해야 해요.<br>가져오기: 이 지원서에 적힌 연락처·학력·자격/면허를 내 정보에 저장해요.</p>
   <div class="buttons">
     <button type="button" class="fill">내 정보로 채우기</button>
+    <button type="button" class="pull">내 정보에 가져오기</button>
   </div>
   <div class="confirm" hidden>
     <p class="question"></p>
@@ -484,7 +485,7 @@ function mountTools(): boolean {
   const actions = shadow.querySelector<HTMLElement>('.buttons')!;
   const confirmBox = shadow.querySelector<HTMLElement>('.confirm')!;
   const question = shadow.querySelector<HTMLElement>('.question')!;
-  const [fillButton] = [...actions.querySelectorAll<HTMLButtonElement>('button')];
+  const [fillButton, pullButton] = [...actions.querySelectorAll<HTMLButtonElement>('button')];
   const [yesButton, noButton] = [...confirmBox.querySelectorAll<HTMLButtonElement>('button')];
   let pendingTask: (() => Promise<string>) | null = null;
   let lastButton: HTMLButtonElement = fillButton;
@@ -524,6 +525,7 @@ function mountTools(): boolean {
   });
   noButton.addEventListener('click', closeAsk);
   fillButton.addEventListener('click', () => ask(fillFromMyInfo, '내 정보에 저장한 값으로 이 지원서의 입력칸을 바꿀까요? 이미 적힌 값도 바뀌어요.', fillButton));
+  pullButton.addEventListener('click', () => ask(pullIntoMyInfo, '이 지원서의 연락처·학력·자격/면허를 내 정보에 저장할까요? 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.', pullButton));
   table.parentElement.insertBefore(host, table);
   void importIfRequested(status);
   return true;
@@ -590,7 +592,7 @@ async function importIfRequested(status: HTMLElement): Promise<void> {
     }
     result = owner
       ? { ok: true, message: await pullIntoMyInfo(), at: Date.now() }
-      : { ok: false, message: '인적사항 표에서 성명·생년월일을 찾지 못해 불러오지 못했어요. 기본정보 화면에서 내 정보 창의 ‘통합지원서에서 불러오기’를 다시 눌러 주세요.', at: Date.now() };
+      : { ok: false, message: '인적사항 표에서 성명·생년월일을 찾지 못해 불러오지 못했어요. 표가 다 보이면 위쪽의 ‘내 정보에 가져오기’를 눌러 주세요.', at: Date.now() };
   } catch {
     // 개인 정보와 오류 상세는 남기지 않는다.
     result = { ok: false, message: '통합지원서를 읽는 중에 문제가 생겼어요. 화면을 새로고침한 뒤 내 정보 창에서 다시 불러와 주세요.', at: Date.now() };
