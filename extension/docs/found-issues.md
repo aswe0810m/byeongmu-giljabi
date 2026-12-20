@@ -106,12 +106,6 @@
 - 위치: `extension/src/**/*.css`, 스타일 문자열이 있는 `.ts`·`.tsx`
 - 고칠 방향: 덮어쓰는 화면이 더 늘기 전에 반복되는 규칙을 공통 규칙으로 묶는다(`html.bmgj-sub` 같은 상위 선택자로 우선순위를 확보).
 
-### 매니페스트에 description과 icons가 없음
-- 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
-- 문제: `manifest.json`에 `description`과 `icons`가 없어 확장 프로그램 목록에 설명과 아이콘이 보이지 않는다. 크롬 웹 스토어에 올릴 때도 필요하다.
-- 위치: `extension/manifest.json`
-- 고칠 방향: 한 줄 설명과 16·48·128px 아이콘을 추가한다. 병무청 로고는 쓰지 않는다(README 설계 원칙).
-
 ### 내 정보의 "저장된 정보 삭제"가 인적사항만 지움
 - 발견: 2026-12-15, 김도형, 0.8.0 코드 점검(`docs/found-issues-code-review`)
 - 문제: "저장된 정보 삭제"는 인적사항 키 3개(`bmgj.personalProfile.v1`·`v2`, `bmgj.personalProfileSync.v1`)만 지운다. 지원 희망 분야(`bmgj.desiredRole.v1`)와 로그인 상태 기록(`bmgj.portalLogin.v1`)은 남는다. "이 브라우저에만 저장"이라는 안내와 맞추려면 한 번에 모두 지울 수 있어야 한다.

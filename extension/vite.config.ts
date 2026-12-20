@@ -33,6 +33,10 @@ export default defineConfig({
         for (const name of ['PretendardGOV-Medium.subset.woff2', 'LICENSE.txt']) {
           this.emitFile({ type: 'asset', fileName: `fonts/${name}`, source: readFileSync(`assets/fonts/${name}`) });
         }
+        // 확장 아이콘(manifest의 icons). 병무청 로고가 아니라 병무길잡이 나침반 그림(docs/implementation-decisions.md)
+        for (const size of [16, 48, 128]) {
+          this.emitFile({ type: 'asset', fileName: `icons/icon${size}.png`, source: readFileSync(`assets/icons/icon${size}.png`) });
+        }
       },
     },
   ],

@@ -180,3 +180,8 @@
 - 진하게 채운 강조 카드(병무청 A-M06·B-M01, 병무민원 P-A-M06·P-B-M03)를 없애고, 모든 메뉴 카드를 같은 모양으로 둠. 카드마다 달랐던 아이콘 색(초록 `mint`·회청 `blue`·베이지 `sand`)도 회청 `blue` 하나로 맞춤 — 사용자가 「병력동원훈련소집」 카드처럼 모든 카드 색을 통일하자고 함.
 - `HomeCard.tone` 필드는 명세 형식대로 남기고 모든 카드에 `'blue'`를 넣음. `'solid'`는 `IconTone`에서 빼고 `.bmgj-card--highlight`, `.bmgj-icon--solid` 규칙을 지움. `mint`·`sand` 스타일은 남겨 둠.
 - 병무민원 화면의 `blue`는 그 화면 색 변수(`--icon-blue-bg`·`--icon-blue-fg`)를 따름.
+
+## 확장 설명과 아이콘 (사용자 결정 2026-12-20)
+- `manifest.json`의 `description`: 무엇을 하는지와 함께 "병무청 공식 서비스가 아닌 학생 프로젝트"임을 적음(README 설계 원칙: 공식 서비스처럼 보이게 하지 않음).
+- `icons`(16·48·128px): 병무청 로고 대신 확장 브랜드 초록(`--brand-start`·`--brand-end`) 둥근 네모에 흰 나침반 바늘(길잡이). 16px은 작아서 둥근 테두리 원을 빼고 바늘만 크게 그림.
+- 그림은 `assets/icons/make_icons.py`(Python Pillow)로 만든 PNG. 바꾸려면 그 파일을 고쳐 `python3 assets/icons/make_icons.py assets/icons <보기용.png>`로 다시 만든다. 빌드(`vite.config.ts`)가 `dist/icons/`로 복사한다.
