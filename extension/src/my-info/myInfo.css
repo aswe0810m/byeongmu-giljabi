@@ -271,7 +271,7 @@ select.bmgj-profile-input {
   padding: 0;
 }
 
-/* ── 통합지원서에서 불러오기(사용자 결정 2026-12-19): 로그인 전에는 흐리게, 마우스를 올리면 이유를 말풍선으로 */
+/* ── 통합지원서에서 불러오기(사용자 결정 2026-12-19): 로그인 전에도 누를 수 있음(누르면 로그인부터), 옮겨 가는 동안만 흐리게 */
 .bmgj-my-info-import {
   margin: 0 0 12px;
 }
@@ -283,42 +283,7 @@ select.bmgj-profile-input {
 }
 .bmgj-my-info-import-button[aria-disabled='true'] {
   opacity: 0.55;
-  cursor: not-allowed;
-}
-.bmgj-my-info-import-button[aria-disabled='true']:hover {
-  background: #fff;
-}
-.bmgj-my-info-import-tip {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%);
-  z-index: 2;
-  width: max-content;
-  max-width: 100%;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: #23313a;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-  pointer-events: none;
-}
-.bmgj-my-info-import-tip::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-left: -6px;
-  border: 6px solid transparent;
-  border-top-color: #23313a;
-}
-.bmgj-my-info-import-wrap:hover .bmgj-my-info-import-tip,
-.bmgj-my-info-import-wrap:focus-within .bmgj-my-info-import-tip {
-  display: block;
+  cursor: wait;
 }
 .bmgj-my-info-import .bmgj-profile-confirm {
   margin-top: 10px;
