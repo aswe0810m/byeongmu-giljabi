@@ -60,7 +60,12 @@ const rawCards: HomeCard[] = [
     id: 'A-M03', title: '군지원 서비스(민원/조회)',
     description: '민원포털에서 지원 결과 등을 조회해요.',
     icon: 'search', tone: 'blue',
-    links: [{ label: '군지원 서비스(민원/조회)', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22037', newTab: false }],
+    // 22037(군지원 메인)은 병무길잡이가 바꾸지 않는 안내 화면이라, 바뀐 화면이 있는 조회 메뉴로 바로 보냄(사용자 결정 2026-12-20).
+    links: [
+      { label: '실시간 지원현황', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22039', newTab: false },
+      { label: '지원서접수결과·수험표조회', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22052', newTab: false },
+      { label: '합격여부조회', href: 'https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22053', newTab: false },
+    ],
   },
   {
     id: 'A-M04', title: '이달의 모집계획',
