@@ -1,6 +1,6 @@
 // 내 정보 — 인적사항 칸의 '통합지원서에서 불러오기' 버튼(사용자 결정 2026-12-19).
 // 로그인 전에도 누를 수 있다. 누르면 한 번 더 묻고(내 정보의 학력·자격/면허가 지원서 내용으로 바뀌므로), '불러오기'를 눌러야 움직인다.
-// 움직이면 이 탭이 병무민원으로 옮겨 가 로그인(전이면) → 통합지원서 → 기본정보 화면에서 자동으로 불러온다(importFromApplication.ts).
+// 움직이면 이 탭이 병무민원으로 옮겨 가 로그인(전이면) → 통합지원서 안내 화면('예'는 사용자가 누름) → 기본정보 화면에서 불러온다(importFromApplication.ts).
 // 통합지원서 화면에 있을 때는 지원서 위쪽의 '내 정보에 가져오기'로도 같은 일을 한다.
 import { useEffect, useState } from 'react';
 import { startImportFromApplication, takeImportResult } from './importFromApplication';
@@ -72,7 +72,7 @@ export function ApplicationImport({ onDone }: ApplicationImportProps) {
       </div>
       {asking && (
         <div className="bmgj-profile-confirm">
-          <p>통합지원서 화면으로 이동해서 지원서에 적힌 연락처·학력·자격/면허를 내 정보로 불러와요. 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.{loggedIn ? '' : ' 먼저 병무민원 로그인 화면으로 가요. 로그인하면 바로 불러와요.'}</p>
+          <p>통합지원서 화면으로 이동해서 지원서에 적힌 연락처·학력·자격/면허를 내 정보로 불러와요. 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.{loggedIn ? '' : ' 먼저 병무민원 로그인 화면으로 가요.'} 안내 화면이 나오면 ‘예’를 눌러 주세요. 기본정보 화면이 열리면 불러와요.</p>
           <div>
             <button type="button" onClick={run}>불러오기</button>
             <button type="button" onClick={() => setAsking(false)}>취소</button>

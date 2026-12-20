@@ -532,40 +532,9 @@ function mountTools(): boolean {
 }
 
 // ── 내 정보 창의 '통합지원서에서 불러오기'(사용자 결정 2026-12-19, src/my-info/importFromApplication.ts)
-// 그 버튼이 남긴 요청이 있으면 안내 화면의 '예'를 한 번 눌러 기본정보 화면으로 가고,
-// 인적사항 표가 다 그려진 뒤 한 번 읽어 내 정보에 저장한다.
-
-/** 통합지원서 메뉴(22041)가 먼저 여는 안내 화면. '예'를 눌러야 기본정보 화면으로 간다. */
-const INTRO_PATH = '/caisBMHS/dmem/dmem/mwgr/gjwn/moveHwaMyeon_ID.do';
-/** 안내 화면이 열린 뒤 이만큼 기다렸다가 '예'를 누른다(열리자마자 누르면 원본 자격 확인이 '오류가 발생했습니다'로 끝났음). */
-const INTRO_SETTLE_MS = 3000;
-
-/** 안내 화면의 '예'(원본 onclick: taste_yn을 'N'으로 두고 f_check). '통합지원서 작성 체험하기'(Y)는 고르지 않는다. */
-function introYesButton(): HTMLElement | null {
-  return [...document.querySelectorAll<HTMLElement>('a,button')].find((el) => {
-    const onclick = el.getAttribute('onclick') ?? '';
-    return /taste_yn/.test(onclick) && /'N'/.test(onclick) && /f_check/.test(onclick) && el.textContent?.trim() === '예';
-  }) ?? null;
-}
-
-/** 불러오기 요청이 있으면 안내 화면의 '예'를 한 번만 누른다(원본 자격 확인·접속 대기열·알림은 그대로 거침). */
-async function passIntroIfRequested(): Promise<void> {
-  const data = await chrome.storage.local.get(IMPORT_PENDING_KEY);
-  const pending = data[IMPORT_PENDING_KEY] as { at?: number; introPressed?: boolean } | undefined;
-  if (!pendingIsFresh(pending) || pending?.introPressed) return;
-  const startedAt = Date.now();
-  const timer = window.setInterval(() => {
-    if (Date.now() - startedAt > 30000) { window.clearInterval(timer); return; }
-    if (document.readyState !== 'complete' || Date.now() - startedAt < INTRO_SETTLE_MS) return;
-    const yes = introYesButton();
-    if (!yes) return;
-    window.clearInterval(timer);
-    // 다시 안내 화면으로 돌아와도 또 누르지 않게 먼저 적어 둔다.
-    void chrome.storage.local.set({ [IMPORT_PENDING_KEY]: { ...pending, introPressed: true } })
-      .catch(() => undefined)
-      .then(() => yes.click());
-  }, 500);
-}
+// 그 버튼이 남긴 요청이 있으면, 기본정보 화면의 인적사항 표가 다 그려진 뒤 한 번 읽어 내 정보에 저장한다.
+// 통합지원서 메뉴가 먼저 여는 안내 화면(moveHwaMyeon_ID.do)의 '예'는 사용자가 직접 누른다(사용자 결정 2026-12-19).
+// 병무청 화면에서 고르는 것은 사용자가 하고, 확장은 지원서 자격 확인·접속 대기열 요청을 스스로 보내지 않는다.
 
 /** 표가 다 그려지기를(성명·생년월일이 읽히기를) 이 시간까지 기다린다. */
 const IMPORT_FORM_WAIT_MS = 20000;
@@ -605,10 +574,6 @@ async function importIfRequested(status: HTMLElement): Promise<void> {
 
 /** 병무민원 통합지원서 작성 화면이 열린 프레임에서 실행한다. */
 export function startProfileSync(): void {
-  if (location.pathname === INTRO_PATH) {
-    void passIntroIfRequested().catch(() => { /* 사용자가 직접 '예'를 누름 */ });
-    return;
-  }
   if (location.pathname !== APPLICATION_PATH) return;
   // 원래 화면 보기에서는 박스를 붙이지 않고, 이미 붙어 있으면 뗀다(버그 수정 2026-12-12).
   // 병무민원 바깥 틀과 같은 화면 설정(bmgj.prefs의 viewMode)을 따르고, 설정이 바뀌면 바로 붙이거나 뗀다.
