@@ -270,3 +270,21 @@ select.bmgj-profile-input {
   justify-content: center;
   padding: 0;
 }
+
+/* ── 통합지원서에서 불러오기(사용자 결정 2026-12-19): 로그인 전에도 누를 수 있음(누르면 로그인부터), 옮겨 가는 동안만 흐리게 */
+.bmgj-my-info-import {
+  margin: 0 0 12px;
+}
+.bmgj-my-info-import-wrap {
+  position: relative;
+}
+.bmgj-my-info-import-button {
+  width: 100%;
+}
+.bmgj-my-info-import-button[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: wait;
+}
+.bmgj-my-info-import .bmgj-profile-confirm {
+  margin-top: 10px;
+}

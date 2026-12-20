@@ -2,9 +2,12 @@
 // - 예전처럼 화면을 열자마자 자동으로 읽지 않는다. 통합지원서 화면의 버튼 두 개로만 움직인다.
 //   · '내 정보로 채우기': 내 정보에 저장한 값을 지원서 입력칸에 넣는다(값이 있어도 덮어씀). 제출·다음 단계는 누르지 않는다.
 //   · '내 정보에 가져오기': 지원서에 보이는 값을 내 정보에 저장한다.
+// - 내 정보 창의 '통합지원서에서 불러오기'(사용자 결정 2026-12-19)가 남긴 요청이 있으면, 기본정보 화면이 열릴 때 한 번 읽어
+//   '내 정보에 가져오기'와 같이 저장한다. 요청 없이 화면을 열자마자 읽지는 않는다.
 // - 학교명·전공학과·자격/면허 명칭은 원본 검색 팝업이 숨은 코드값을 같이 넣는 읽기 전용 칸이라 채우지 않는다(가져오기만).
 // - 로그인 자격 증명·쿠키·세션 토큰·비밀번호·인증번호·주민등록번호·계좌·주소는 읽거나 저장하지 않는다.
 // - 성명·생년월일은 저장하지 않고, 다른 사람이 같은 브라우저로 로그인했는지 가리는 데만 해시로 쓴다.
+import { IMPORT_PENDING_KEY, IMPORT_RESULT_KEY, pendingIsFresh, type ImportResult } from '../my-info/importFromApplication';
 import { LEVEL_SPECS, SCHOOL_LEVELS, levelSpec, matchOffice } from '../my-info/options';
 import type { Education, License, Profile } from './profile';
 import {
@@ -253,7 +256,7 @@ async function pullIntoMyInfo(): Promise<string> {
     `학력 ${pulled.education.length}줄`,
     `자격/면허 ${pulled.licenses.length}개`,
   ];
-  return `내 정보에 가져왔어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
+  return `내 정보에 저장했어요: ${parts.join(', ')}.${differentPerson ? ' 다른 사람의 정보가 있어서 새로 저장했어요.' : ''}`;
 }
 
 // ── 채우기: 내 정보 → 지원서
@@ -477,7 +480,49 @@ function mountTools(): boolean {
   fillButton.addEventListener('click', () => ask(fillFromMyInfo, '내 정보에 저장한 값으로 이 지원서의 입력칸을 바꿀까요? 이미 적힌 값도 바뀌어요.', fillButton));
   pullButton.addEventListener('click', () => ask(pullIntoMyInfo, '이 지원서의 연락처·학력·자격/면허를 내 정보에 저장할까요? 내 정보의 학력·자격/면허는 지원서 내용으로 바뀌어요.', pullButton));
   table.parentElement.insertBefore(host, table);
+  void importIfRequested(status);
   return true;
+}
+
+// ── 내 정보 창의 '통합지원서에서 불러오기'(사용자 결정 2026-12-19, src/my-info/importFromApplication.ts)
+// 그 버튼이 남긴 요청이 있으면, 기본정보 화면의 인적사항 표가 다 그려진 뒤 한 번 읽어 내 정보에 저장한다.
+// 통합지원서 메뉴가 먼저 여는 안내 화면(moveHwaMyeon_ID.do)의 '예'는 사용자가 직접 누른다(사용자 결정 2026-12-19).
+// 병무청 화면에서 고르는 것은 사용자가 하고, 확장은 지원서 자격 확인·접속 대기열 요청을 스스로 보내지 않는다.
+
+/** 표가 다 그려지기를(성명·생년월일이 읽히기를) 이 시간까지 기다린다. */
+const IMPORT_FORM_WAIT_MS = 20000;
+let importing = false;
+
+async function importIfRequested(status: HTMLElement): Promise<void> {
+  if (importing) return;
+  const data = await chrome.storage.local.get(IMPORT_PENDING_KEY);
+  if (data[IMPORT_PENDING_KEY] === undefined) return;
+  // 요청은 한 번만 쓴다(오래된 요청도 지운다).
+  await chrome.storage.local.remove(IMPORT_PENDING_KEY);
+  if (!pendingIsFresh(data[IMPORT_PENDING_KEY])) return;
+  importing = true;
+  status.textContent = '내 정보 창에서 누른 ‘통합지원서에서 불러오기’: 지원서 내용을 읽는 중…';
+  let result: ImportResult;
+  try {
+    const deadline = Date.now() + IMPORT_FORM_WAIT_MS;
+    let owner: string | null = null;
+    while (Date.now() < deadline) {
+      const cells = personalCells();
+      if (cells.has('fullName') && cells.has('birthDate')) owner = await formOwner(cells);
+      if (owner) break;
+      await new Promise((resolve) => window.setTimeout(resolve, 500));
+    }
+    result = owner
+      ? { ok: true, message: await pullIntoMyInfo(), at: Date.now() }
+      : { ok: false, message: '인적사항 표에서 성명·생년월일을 찾지 못해 불러오지 못했어요. 표가 다 보이면 위쪽의 ‘내 정보에 가져오기’를 눌러 주세요.', at: Date.now() };
+  } catch {
+    // 개인 정보와 오류 상세는 남기지 않는다.
+    result = { ok: false, message: '통합지원서를 읽는 중에 문제가 생겼어요. 화면을 새로고침한 뒤 내 정보 창에서 다시 불러와 주세요.', at: Date.now() };
+  } finally {
+    importing = false;
+  }
+  status.textContent = result.message;
+  await chrome.storage.local.set({ [IMPORT_RESULT_KEY]: result }).catch(() => { /* 박스에 보였음 */ });
 }
 
 /** 병무민원 통합지원서 작성 화면이 열린 프레임에서 실행한다. */
